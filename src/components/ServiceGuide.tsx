@@ -111,13 +111,19 @@ export function StepsSection({
   );
 }
 
-const places = [
+const defaultPlaces = [
   { name: "Jaipur", desc: "Our headquarters. Meet us in person." },
   { name: "Ahmedabad", desc: "Candidates, students, and businesses across Ahmedabad." },
   { name: "Across India", desc: "Remote and online for every other city." },
 ];
 
-export function CitiesSection({ intro }: { intro: string }) {
+export function CitiesSection({
+  intro,
+  places = defaultPlaces,
+}: {
+  intro: string;
+  places?: { name: string; desc: string }[];
+}) {
   return (
     <Section id="where-we-work" title="Where We Work" kicker="/ cities">
       <p className="text-muted-foreground max-w-2xl -mt-4 mb-8">{intro}</p>

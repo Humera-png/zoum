@@ -312,6 +312,39 @@ function CourseDetailPage() {
                   </>
                 )}
 
+                {course.launchPlan && course.launchPlan.length > 0 && (
+                  <section aria-labelledby="launch-plan" className="mt-10">
+                    <h2 className="font-display text-xl mb-2" id="launch-plan">
+                      Your {course.launchPlan.length}-day career launch plan
+                    </h2>
+                    <p className="text-sm text-muted-foreground mb-5 leading-relaxed max-w-2xl">
+                      The live masterclass ends with your own plan: one task a day, about 30 to 45
+                      minutes each, so the session turns into action. By the last day you're
+                      interview-ready. Then the classes twice a week take you the rest of the way.
+                    </p>
+                    <ol className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {course.launchPlan.map((d, i) => (
+                        <li key={d.title} className="glass rounded-2xl p-4 flex gap-4">
+                          <div className="shrink-0 text-center">
+                            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                              Day
+                            </div>
+                            <div className="font-display text-2xl text-lime leading-none">
+                              {i + 1}
+                            </div>
+                          </div>
+                          <div>
+                            <div className="font-medium leading-snug">{d.title}</div>
+                            <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
+                              {d.task}
+                            </p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                )}
+
                 {course.terms && course.terms.length > 0 && (
                   <>
                     <h2 className="font-display text-lg mt-8 mb-3 flex items-center gap-2">

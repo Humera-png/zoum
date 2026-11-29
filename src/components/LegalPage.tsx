@@ -37,7 +37,7 @@ export function ContactBlock() {
       <br />
       Email: <a href="mailto:contact@zoumconsultancy.com">contact@zoumconsultancy.com</a>
       <br />
-      Phone / WhatsApp: <a href="tel:+918360971791">+91 8360971791</a>,{" "}
+      Phone / WhatsApp: <a href="tel:+918306971791">+91 8306971791</a>,{" "}
       <a href="tel:+917665521538">+91 7665521538</a>
     </p>
   );

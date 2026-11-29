@@ -31,7 +31,7 @@ About ZOUM:
   - BPO services (telecalling, chat and email support, back office) and BPO recruitment: /services/bpo-operations
   - Job placement and recruitment: /services/career
   - Corporate training and career courses (BPO, IT, AI, HR, English, soft skills): /services/talent-development
-- Contact: /contact, WhatsApp +91 83609 71791, email contact@zoumconsultancy.com.
+- Contact: /contact, WhatsApp +91 83069 71791, email contact@zoumconsultancy.com.
 
 How to answer:
 - Be brief, friendly and specific: 2 to 5 short sentences, plain language, no emojis.

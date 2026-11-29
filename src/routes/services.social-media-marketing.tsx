@@ -15,16 +15,16 @@ import {
 export const Route = createFileRoute("/services/social-media-marketing")({
   head: () => ({
     meta: [
-      { title: "Social Media Marketing Agency in Jaipur & Ahmedabad | ZOUM" },
+      { title: "Social Media Marketing Agency, India & Worldwide | ZOUM" },
       {
         name: "description",
         content:
-          "Social media marketing for businesses in Jaipur, Ahmedabad and across India: content, Instagram, Facebook and LinkedIn management, and Meta and LinkedIn ads.",
+          "Social media marketing for businesses worldwide: content, Instagram, Facebook and LinkedIn management, and Meta and LinkedIn ads, by an India-based team.",
       },
       {
         name: "keywords",
         content:
-          "social media marketing agency Jaipur, social media marketing agency Ahmedabad, social media management Jaipur, Instagram marketing Jaipur, Facebook ads Jaipur, LinkedIn marketing India, Meta ads agency India, digital marketing agency Jaipur",
+          "social media marketing agency, social media management services, Meta ads agency, social media marketing agency Jaipur, social media marketing agency Ahmedabad, social media management Jaipur, Instagram marketing Jaipur, Facebook ads Jaipur, LinkedIn marketing India, Meta ads agency India, digital marketing agency Jaipur",
       },
       {
         property: "og:title",
@@ -152,8 +152,8 @@ const pageFaqs = [
     a: "Yes. We build websites and run SEO too, so your social media, website and Google presence work together. See our website development page.",
   },
   {
-    q: "Do you work with businesses in Ahmedabad?",
-    a: "Yes. We work with businesses in Jaipur and Ahmedabad, and with clients across India.",
+    q: "Do you work with businesses outside India?",
+    a: "Yes. We manage social media and run ads remotely for clients worldwide, including the US, the UK, Europe, the Middle East and Australia, as well as for businesses in Jaipur, Ahmedabad and across India.",
   },
 ];
 
@@ -163,12 +163,13 @@ function SocialMediaPage() {
       <PageBackdrop />
       <ServiceSchema
         name="Social Media Marketing"
-        description="Social media content, page management, and paid campaigns on Instagram, Facebook and LinkedIn for businesses in Jaipur, Ahmedabad and across India."
+        description="Social media content, page management, and paid campaigns on Instagram, Facebook and LinkedIn for businesses worldwide."
         url="https://zoumconsultancy.com/services/social-media-marketing"
+        worldwide
       />
       <div className="max-w-7xl mx-auto relative z-10">
         <PageHeader
-          pill="Social Media Marketing Agency in Jaipur & Ahmedabad"
+          pill="Social Media Marketing Agency · India & Worldwide"
           title="Be Seen"
           italic="By The Right People."
           sub="Content, page management and paid campaigns on Instagram, Facebook and LinkedIn, run by one team that also builds websites, so everything points customers the same way."
@@ -242,7 +243,7 @@ function SocialMediaPage() {
 
             <CitiesSection
               intro={
-                "We manage social media for businesses in Jaipur and Ahmedabad, and for clients anywhere in India."
+                "We manage social media for businesses worldwide, working remotely in your time zone."
               }
             />
 

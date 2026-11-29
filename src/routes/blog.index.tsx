@@ -12,7 +12,7 @@ export const Route = createFileRoute("/blog/")({
       {
         name: "description",
         content:
-          "Guides on BPO jobs, interview preparation, IT courses, and AI automation for job seekers and businesses in Jaipur, Ahmedabad, and across India.",
+          "Guides on AI automation, websites, marketing and BPO for businesses worldwide, plus BPO jobs, interview preparation and IT courses for job seekers in India.",
       },
       { property: "og:title", content: "Career & Business Guides | ZOUM Consultancy Blog" },
       {
@@ -44,7 +44,7 @@ function BlogIndexPage() {
           pill="Career & Business Guides"
           title="Learn What"
           italic="Gets Results."
-          sub="Practical guides on getting hired, choosing the right course, and using AI in your business, from the ZOUM team in Jaipur and Ahmedabad."
+          sub="Practical guides on getting hired, choosing the right course, and using AI in your business, from the ZOUM team."
         />
 
         <div className="mt-16 grid md:grid-cols-2 gap-5">

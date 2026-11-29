@@ -26,7 +26,7 @@ export const marketingGuides: Post[] = [
     body: [
       {
         type: "p",
-        text: "You've paid for a website, but when you search for your business or your service, it's nowhere to be found. This is one of the most common problems business owners in Jaipur and Ahmedabad bring to us, and it almost always comes down to a handful of fixable causes. Here they are, in the order you should check them.",
+        text: "You've paid for a website, but when you search for your business or your service, it's nowhere to be found. This is one of the most common problems business owners bring to us, and it almost always comes down to a handful of fixable causes. Here they are, in the order you should check them.",
       },
       { type: "h2", text: "1. Google hasn't indexed your site" },
       {
@@ -91,9 +91,9 @@ export const marketingGuides: Post[] = [
   {
     slug: "seo-for-small-businesses",
     seoTitle: "SEO for Small Businesses: A Beginner's Guide",
-    title: "SEO for Small Businesses in Jaipur and Ahmedabad: A Beginner's Guide",
+    title: "SEO for Small Businesses: A Beginner's Guide",
     description:
-      "What SEO is, how Google decides who ranks, and the practical steps a small business in Jaipur or Ahmedabad can take to get more customers from search.",
+      "What SEO is, how Google decides who ranks, and the practical steps any small business can take to get more customers from search.",
     date: D,
     category: "SEO",
     readMinutes: 7,
@@ -169,17 +169,17 @@ export const marketingGuides: Post[] = [
         a: "Yes, the basics: Search Console, clear page titles, a page per service, a Google Business Profile and reviews. Technical issues and consistent content are where professional help saves time.",
       },
       {
-        q: "Does ZOUM offer SEO for businesses in Jaipur and Ahmedabad?",
-        a: "Yes. ZOUM's business websites include SEO setup, and we help businesses in Jaipur, Ahmedabad and across India with SEO for their existing websites. Contact us for a free review.",
+        q: "Does ZOUM offer SEO for small businesses?",
+        a: "Yes. ZOUM's business websites include SEO setup, and we help businesses worldwide, including in Jaipur, Ahmedabad and across India, with SEO for their existing websites. Contact us for a free review.",
       },
     ],
   },
   {
     slug: "google-business-profile-guide",
     seoTitle: "Google Business Profile: Rank on Google Maps",
-    title: "Google Business Profile: How to Show Up on Google Maps in Jaipur and Ahmedabad",
+    title: "Google Business Profile: How to Show Up on Google Maps",
     description:
-      "How to set up and optimise a Google Business Profile so your business shows on Google Maps and local searches in Jaipur, Ahmedabad and other cities.",
+      "How to set up and optimise a Google Business Profile so your business shows on Google Maps and in local searches, wherever you're based.",
     date: D,
     category: "SEO",
     readMinutes: 6,
@@ -317,7 +317,7 @@ export const marketingGuides: Post[] = [
     seoTitle: "Instagram Marketing for Local Businesses",
     title: "Instagram Marketing for Local Businesses: Reels, Content and Enquiries",
     description:
-      "How local businesses in Jaipur, Ahmedabad and across India can use Instagram to get enquiries: profile setup, reels, content ideas, DMs and what to track.",
+      "How local businesses anywhere can use Instagram to get enquiries: profile setup, reels, content ideas, DMs and what to track.",
     date: D,
     category: "Marketing",
     readMinutes: 6,
@@ -385,7 +385,7 @@ export const marketingGuides: Post[] = [
       },
       {
         q: "Does ZOUM manage Instagram for businesses?",
-        a: "Yes. ZOUM offers social media management, including content and publishing on Instagram and LinkedIn, and paid campaigns on Meta and LinkedIn, for businesses in Jaipur, Ahmedabad and across India.",
+        a: "Yes. ZOUM offers social media management, including content and publishing on Instagram and LinkedIn, and paid campaigns on Meta and LinkedIn, for businesses worldwide, including in Jaipur, Ahmedabad and across India.",
       },
     ],
   },
@@ -525,7 +525,7 @@ export const marketingGuides: Post[] = [
     ],
     faqs: [
       {
-        q: "Is LinkedIn good for B2B marketing in India?",
+        q: "Is LinkedIn good for B2B marketing?",
         a: "Yes. LinkedIn is where many business decision-makers, HR leaders and founders are active, making it the strongest social platform for most B2B services.",
       },
       {
@@ -534,7 +534,7 @@ export const marketingGuides: Post[] = [
       },
       {
         q: "Does ZOUM manage LinkedIn for businesses?",
-        a: "Yes. ZOUM offers LinkedIn content and management, and LinkedIn ad campaigns, for businesses in Jaipur, Ahmedabad and across India.",
+        a: "Yes. ZOUM offers LinkedIn content and management, and LinkedIn ad campaigns, for businesses worldwide, including in Jaipur, Ahmedabad and across India.",
       },
     ],
   },
@@ -693,7 +693,7 @@ export const marketingGuides: Post[] = [
       },
       {
         q: "Can ZOUM redesign an existing website?",
-        a: "Yes. ZOUM redesigns and rebuilds websites for businesses in Jaipur, Ahmedabad and across India, and offers ongoing maintenance and support.",
+        a: "Yes. ZOUM redesigns and rebuilds websites for businesses worldwide, including in Jaipur, Ahmedabad and across India, and offers ongoing maintenance and support.",
       },
     ],
   },
@@ -709,7 +709,7 @@ export const marketingGuides: Post[] = [
     body: [
       {
         type: "p",
-        text: "Selling online lets a local business reach customers across India. Whether you sell textiles in Ahmedabad, handicrafts in Jaipur or anything else, the basics of a good online store are the same.",
+        text: "Selling online lets a local business reach customers across the country, or the world. Whether you sell textiles, handicrafts or anything else, the basics of a good online store are the same.",
       },
       { type: "h2", text: "Marketplace or your own store?" },
       {
@@ -768,7 +768,7 @@ export const marketingGuides: Post[] = [
       },
       {
         q: "Does ZOUM build e-commerce websites?",
-        a: "Yes. ZOUM builds online stores with payments, inventory and checkout for businesses in Jaipur, Ahmedabad and across India.",
+        a: "Yes. ZOUM builds online stores with payments, inventory and checkout for businesses worldwide, including in Jaipur, Ahmedabad and across India.",
       },
     ],
   },
@@ -843,8 +843,8 @@ export const marketingGuides: Post[] = [
         a: "Yes. Your business should always own its social media accounts and ad account, with the agency given access.",
       },
       {
-        q: "Does ZOUM offer social media management in Jaipur and Ahmedabad?",
-        a: "Yes. ZOUM handles brand content, social media management and paid campaigns on Meta and LinkedIn for businesses in Jaipur, Ahmedabad and across India. Social media is scoped to your goals.",
+        q: "Does ZOUM offer social media management?",
+        a: "Yes. ZOUM handles brand content, social media management and paid campaigns on Meta and LinkedIn for businesses worldwide, including in Jaipur, Ahmedabad and across India. Social media is scoped to your goals.",
       },
     ],
   },

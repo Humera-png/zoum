@@ -269,7 +269,7 @@ export const guides: Post[] = [
     seoTitle: "Social Media Marketing for Small Businesses",
     title: "Social Media Marketing for Small Businesses: A Practical Guide",
     description:
-      "How small businesses in Jaipur, Ahmedabad and across India can use Instagram, Facebook and LinkedIn to get customers: what to post, how often, and what to measure.",
+      "How small businesses can use Instagram, Facebook and LinkedIn to get customers: what to post, how often, and what to measure.",
     date: D,
     category: "Marketing",
     readMinutes: 5,
@@ -344,7 +344,7 @@ export const guides: Post[] = [
     seoTitle: "BPO Outsourcing for Small Businesses: A Guide",
     title: "BPO Outsourcing for Small Businesses: What to Outsource and How",
     description:
-      "What BPO outsourcing is, which tasks small and growing businesses in India can outsource, the benefits and risks, and how to choose an outsourcing partner.",
+      "What BPO outsourcing is, which tasks small and growing businesses can outsource, the benefits and risks, and how to choose an outsourcing partner.",
     date: D,
     category: "Business",
     readMinutes: 6,

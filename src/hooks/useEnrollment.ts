@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuth, useUser } from "@clerk/clerk-react";
 import { loadRazorpayCheckout, openRazorpayCheckout } from "@/lib/razorpay";
 import type { Course } from "@/data/courses";
+import { track } from "@/lib/analytics";
 
 const CONTACT_API_URL = import.meta.env.VITE_CONTACT_API_URL as string | undefined;
 
@@ -65,6 +66,11 @@ export function useEnrollment() {
       }
       const order = (await orderRes.json()) as OrderResponse;
 
+      const item = { item_id: course.id, item_name: order.courseTitle, price: order.amountInr };
+      track("begin_checkout", {
+        ecommerce: { currency: "INR", value: order.amountInr, items: [item] },
+      });
+
       await loadRazorpayCheckout();
 
       await new Promise<void>((resolve, reject) => {
@@ -106,6 +112,14 @@ export function useEnrollment() {
         });
       });
 
+      track("purchase", {
+        ecommerce: {
+          transaction_id: order.orderId,
+          currency: "INR",
+          value: order.amountInr,
+          items: [item],
+        },
+      });
       setEnrolledCourseTitle(course.title);
       setStatus("success");
       setMessage("Payment received. A confirmation has been emailed to you.");

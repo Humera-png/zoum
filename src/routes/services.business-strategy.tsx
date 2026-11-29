@@ -21,11 +21,11 @@ const bpoCourses = courses.filter((c) => c.page === "bpo");
 export const Route = createFileRoute("/services/business-strategy")({
   head: () => ({
     meta: [
-      { title: "BPO Services & BPO Recruitment in Jaipur & Ahmedabad | ZOUM" },
+      { title: "Offshore BPO Services for Businesses Worldwide | ZOUM" },
       {
         name: "description",
         content:
-          "BPO services for small businesses: outsource telecalling, chat and email support, and back-office work, or hire BPO team leaders. Jaipur, Ahmedabad, India.",
+          "BPO services for small businesses: outsource telecalling, chat and email support, and back-office work, or hire BPO team leaders. India-based team, clients worldwide.",
       },
       {
         property: "og:title",
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/services/business-strategy")({
       {
         name: "keywords",
         content:
-          "BPO for small business, business process outsourcing for small business, BPO services Jaipur, BPO services Ahmedabad, BPO company Jaipur, business process outsourcing India, telecalling services Jaipur, outbound calling services India, chat support outsourcing, email support outsourcing, back office outsourcing Jaipur, data entry outsourcing India, BPO recruitment agency Jaipur, BPO hiring Ahmedabad, international BPO recruitment",
+          "BPO for small business, business process outsourcing for small business, offshore BPO services, BPO outsourcing India, outsourced customer support, BPO services Jaipur, BPO services Ahmedabad, BPO company Jaipur, business process outsourcing India, telecalling services Jaipur, outbound calling services India, chat support outsourcing, email support outsourcing, back office outsourcing Jaipur, data entry outsourcing India, BPO recruitment agency Jaipur, BPO hiring Ahmedabad, international BPO recruitment",
       },
       {
         property: "og:description",
@@ -139,8 +139,8 @@ const pageFaqs = [
     a: "Yes. We recruit team leaders, quality analysts and trainers, and staff for international voice processes. Tell us the roles and requirements, and we share suitable candidates.",
   },
   {
-    q: "Do you offer BPO services in Ahmedabad?",
-    a: "Yes. We work with businesses in Jaipur and Ahmedabad, and run outsourced work for clients across India.",
+    q: "Do you offer BPO services to businesses outside India?",
+    a: "Yes. Our India-based team runs outsourced telecalling, chat and email support and back-office work for clients worldwide, including the US, the UK, Europe, the Middle East and Australia, with shifts agreed around your working hours. We also work with businesses in Jaipur, Ahmedabad and across India.",
   },
   {
     q: "I want a BPO job. Can ZOUM help?",
@@ -179,11 +179,12 @@ function BpoPage() {
         name="BPO Services & BPO Recruitment"
         description="Outbound calling and telecalling, chat and email support, and back-office work for businesses, plus recruitment of BPO team leaders, QAs, trainers and international process staff."
         url="https://zoumconsultancy.com/services/bpo-operations"
+        worldwide
       />
 
       <div className="max-w-7xl mx-auto relative z-10">
         <PageHeader
-          pill="BPO Services & BPO Recruitment in Jaipur & Ahmedabad"
+          pill="Offshore BPO Services & BPO Recruitment · India & Worldwide"
           title="Scale"
           italic="Smarter."
           sub="We run outbound calling, chat and email support, and back-office work for businesses, and recruit team leaders and international process staff for BPO companies."
@@ -275,7 +276,7 @@ function BpoPage() {
 
             <CitiesSection
               intro={
-                "We work with businesses in Jaipur and Ahmedabad, and run outsourced work and hiring for clients across India."
+                "Our India-based team runs outsourced work for clients worldwide, and BPO hiring for businesses in Jaipur, Ahmedabad and across India."
               }
             />
 

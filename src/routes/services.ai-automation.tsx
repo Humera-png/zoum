@@ -39,7 +39,7 @@ export const Route = createFileRoute("/services/ai-automation")({
       {
         name: "description",
         content:
-          "AI automation and IT services for clients in India and worldwide: AI agents, chatbots, n8n automation, custom software and mobile apps. Jaipur & Ahmedabad.",
+          "AI automation and IT services for clients in India and worldwide: AI agents, chatbots, n8n automation, custom software and mobile apps.",
       },
       {
         name: "keywords",
@@ -286,13 +286,14 @@ function AIPage() {
       <PageBackdrop />
       <ServiceSchema
         name="AI Automation & IT Services"
-        description="AI automation, AI agents, chatbots, n8n workflow automation, custom software and app development for businesses in Jaipur, Ahmedabad and across India."
+        description="AI automation, AI agents, chatbots, n8n workflow automation, custom software and app development for businesses worldwide."
         url="https://zoumconsultancy.com/services/ai-automation"
+        worldwide
       />
 
       <div className="max-w-7xl mx-auto relative z-10">
         <PageHeader
-          pill="AI Automation Company in Jaipur & Ahmedabad"
+          pill="AI Automation Company · India & Worldwide"
           title="Build"
           italic="Digital Intelligence."
           sub="AI agents, chatbots and n8n workflow automation that take repetitive work off your team, plus the custom software and apps to run your business on."

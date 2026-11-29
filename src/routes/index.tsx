@@ -37,25 +37,25 @@ import { courses } from "@/data/courses";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ZOUM Consultancy: Jobs, Courses & AI | Jaipur & Ahmedabad" },
+      { title: "ZOUM Consultancy: AI, IT, BPO & Careers | India & Worldwide" },
       {
         name: "description",
         content:
-          "Jaipur consultancy serving Ahmedabad and all of India: 700+ job placements, career courses, AI automation, websites, BPO and business consultancy.",
+          "AI automation, software, websites, marketing and BPO outsourcing for businesses worldwide, plus career courses and 700+ job placements from Jaipur and Ahmedabad.",
       },
       {
         name: "keywords",
         content:
-          "business consultancy Jaipur, recruitment agency Jaipur, recruitment agency Ahmedabad, business consultancy Ahmedabad, job placement India, IT consultancy Jaipur, AI automation agency, AI agents development, website development company India, software development company",
+          "AI automation agency, AI agents development, software development company India, offshore BPO services, website development company, social media marketing agency, business consultancy, recruitment agency Jaipur, job placement Ahmedabad",
       },
       {
         property: "og:title",
-        content: "ZOUM Consultancy | Business Consultancy, Recruitment & IT Services",
+        content: "ZOUM Consultancy | AI, IT, BPO & Business Services | India & Worldwide",
       },
       {
         property: "og:description",
         content:
-          "Jaipur's consultancy: job placement across India, AI automation, AI agents, website & software development, business consultancy.",
+          "AI automation, AI agents, software, websites and BPO outsourcing for businesses worldwide, plus career courses and job placement in India.",
       },
     ],
     links: [{ rel: "canonical", href: "https://zoumconsultancy.com" }],
@@ -239,7 +239,7 @@ function Hero() {
             className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight tracking-tight whitespace-normal break-words"
           >
             <span className="block mb-4 font-sans text-xs uppercase tracking-[0.3em] text-lime leading-normal before:content-['/_']">
-              Career &amp; Business Consultancy in Jaipur, Ahmedabad &amp; Across India
+              Business Services Worldwide &middot; Careers &amp; Placement in India
               <span className="sr-only">:</span>
             </span>
             Architecting <span className="italic font-serif text-lime">Alpha</span>:
@@ -977,8 +977,12 @@ const faqs = [
     a: "ZOUM is a consultancy. Recruitment and IT are two of our service lines, alongside business consultancy, BPO, website & social media, and L&D, all run by the same team. Businesses can hire us for staffing, technical work like websites, software, or AI automation, or broader strategy and operations, under one roof.",
   },
   {
+    q: "Does ZOUM work with businesses outside India?",
+    a: "Yes. Our business services (AI automation, AI agents, custom software, mobile apps, websites and SEO, social media marketing, business consultancy) and BPO outsourcing are delivered remotely to clients worldwide, including the US, the UK, Europe, the Middle East and Australia. We schedule calls in your working hours.",
+  },
+  {
     q: "Does ZOUM help with job placement outside Jaipur?",
-    a: "Yes. ZOUM's head office is in Jaipur, with a branch office in Ahmedabad, and we place candidates and work with businesses across India.",
+    a: "Yes. ZOUM's head office is in Jaipur, with a branch office in Ahmedabad, and we place candidates across India. Our career courses run in Jaipur, Ahmedabad and online.",
   },
   {
     q: "What is AI automation and how does it help my business?",

@@ -264,7 +264,7 @@ const basePosts: Post[] = [
     slug: "ai-automation-for-small-businesses",
     title: "How Small Businesses Can Use AI Automation",
     description:
-      "Practical ways small businesses in Jaipur, Ahmedabad and across India can use AI automation to save time on leads, customer questions, orders and reports.",
+      "Practical ways small businesses can use AI automation to save time on leads, customer questions, orders and reports.",
     date: "2026-10-28",
     category: "AI & Business",
     readMinutes: 5,

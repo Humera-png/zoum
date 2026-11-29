@@ -29,7 +29,7 @@ export function Footer() {
             </div>
             <p className="text-muted-foreground mt-4 text-sm max-w-sm leading-relaxed">
               ZOUM (pronounced "zoom") Consultancy connects businesses and professionals through
-              strategy, talent, social media, and AI. Head office in Jaipur, branch office in Ahmedabad, pan-India reach.
+              strategy, talent, social media, and AI. Business services worldwide, from our head office in Jaipur and branch in Ahmedabad.
             </p>
             <div className="flex items-center gap-2 mt-5">
               {[
@@ -89,10 +89,10 @@ export function Footer() {
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 text-lime shrink-0" />
                 <a
-                  href="tel:+918360971791"
+                  href="tel:+918306971791"
                   className="text-sm text-foreground/80 hover:text-lime transition"
                 >
-                  +91 8360971791
+                  +91 8306971791
                 </a>
               </li>
               <li className="flex items-center gap-2.5">

@@ -4,6 +4,7 @@ import { z } from "zod";
 import { ArrowUpRight, Check, Loader2 } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
 import { useContactForm } from "../hooks/useContactForm";
+import { track } from "@/lib/analytics";
 
 const REASONS = [
   { value: "business-strategy", label: "Business Strategy & Outsourcing" },
@@ -81,6 +82,7 @@ export function ContactForm() {
     const success = await sendMessage({ ...result.data, resume });
 
     if (success) {
+      track("generate_lead", { form_name: "contact" });
       setFormData(emptyFormValues);
       setResume(null);
       formRef.current?.reset();

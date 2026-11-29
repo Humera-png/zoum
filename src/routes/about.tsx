@@ -7,11 +7,11 @@ import { PageBackdrop } from "@/components/PageBackdrop";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About ZOUM Consultancy | Consultancy in Jaipur & Ahmedabad" },
+      { title: "About ZOUM Consultancy | India-Based, Working Worldwide" },
       {
         name: "description",
         content:
-          "ZOUM Consultancy has its head office in Jaipur and a branch office in Ahmedabad, and works across India. Meet the team behind our recruitment, AI automation, and software development work.",
+          "ZOUM Consultancy has its head office in Jaipur and a branch in Ahmedabad, and works with businesses worldwide. Meet the team behind our AI automation, software, BPO and recruitment work.",
       },
       { property: "og:title", content: "About ZOUM Consultancy" },
       {
@@ -94,7 +94,7 @@ function AboutPage() {
         <section className="mt-20 max-w-3xl">
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
             ZOUM (pronounced &ldquo;zoom&rdquo;) Consultancy has its head office in Jaipur and a branch office in
-            Ahmedabad, working with businesses and job seekers across India. On the recruitment side, we help
+            Ahmedabad. We work with businesses worldwide and with job seekers across India. On the recruitment side, we help
             candidates get noticed for roles they're already qualified for and negotiate better pay
             once they get there, together with our hiring partners we've placed 700+ people over the past five years, across 100+ companies, with the highest packages reaching ₹60–80 LPA for senior roles. On the IT
             side, we build AI automation and AI agents that take over repetitive work, along with

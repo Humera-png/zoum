@@ -21,11 +21,11 @@ import { CitiesSection, FaqSection } from "@/components/ServiceGuide";
 export const Route = createFileRoute("/services/business")({
   head: () => ({
     meta: [
-      { title: "Business Consultancy Services in Jaipur & Ahmedabad | ZOUM" },
+      { title: "Business Consultancy Services, India & Worldwide | ZOUM" },
       {
         name: "description",
         content:
-          "Business consultancy in Jaipur and Ahmedabad: recruitment, training courses, AI and IT services, websites, social media and BPO, all from one team.",
+          "Business consultancy for clients worldwide: AI and IT services, websites, social media and BPO outsourcing, plus recruitment and training in India, all from one team.",
       },
       { property: "og:title", content: "Our Services | ZOUM Consultancy" },
       {
@@ -46,7 +46,7 @@ const pageFaqs = [
   },
   {
     q: "Where is ZOUM Consultancy located?",
-    a: "Our headquarters is in Jaipur, Rajasthan. We also serve Ahmedabad, and work with clients and candidates across India.",
+    a: "Our headquarters is in Jaipur, Rajasthan, with a branch in Ahmedabad. AI, IT, website, social media, consultancy and BPO work is delivered remotely to clients worldwide, including the US, the UK, Europe, the Middle East and Australia. Recruitment, placement and courses run in Jaipur, Ahmedabad and across India.",
   },
   {
     q: "Can one team handle more than one service for us?",
@@ -165,7 +165,7 @@ function BusinessPage() {
       <PageBackdrop />
       <div className="max-w-7xl mx-auto relative z-10">
         <PageHeader
-          pill="Business Consultancy Services in Jaipur & Ahmedabad"
+          pill="Business Consultancy Services · India & Worldwide"
           title="Everything You Need."
           italic="One Team."
           sub="Five service lines, one consultancy: recruitment, training, AI & IT, web & social, and business process outsourcing, coordinated instead of scattered across five vendors."
@@ -227,8 +227,16 @@ function BusinessPage() {
 
           <CitiesSection
             intro={
-              "Our Jaipur headquarters serves businesses, candidates, and students in Jaipur and Ahmedabad, and we work with clients across India."
+              "Business services and BPO outsourcing are delivered remotely worldwide. Recruitment, placement and courses run from our Jaipur headquarters and Ahmedabad branch."
             }
+            places={[
+              {
+                name: "Worldwide",
+                desc: "AI, IT, websites, social media, consultancy and BPO, delivered remotely in your time zone.",
+              },
+              { name: "Jaipur", desc: "Our headquarters. Meet us in person." },
+              { name: "Ahmedabad", desc: "Candidates, students, and businesses across Ahmedabad." },
+            ]}
           />
 
           <FaqSection faqs={pageFaqs} />
@@ -255,7 +263,7 @@ export function PageHeader({
   return (
     <header className="pt-12">
       {/* The pill sits inside the H1 so the heading carries the search
-          keywords ("... in Jaipur & Ahmedabad") while the big slogan stays the same. */}
+          keywords ("... India & Worldwide") while the big slogan stays the same. */}
       <motion.h1
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

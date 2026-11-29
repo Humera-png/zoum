@@ -6,6 +6,24 @@ export function IntroScreen() {
 
   useEffect(() => {
     if (!show) return;
+    // Only on the homepage, once per visit, and never for visitors arriving
+    // from an ad or campaign link: they need the offer straight away, and the
+    // 2.2 s intro was eating most of an ad visitor's attention.
+    const params = new URLSearchParams(window.location.search);
+    const fromCampaign = ["fbclid", "gclid", "utm_source", "utm_medium", "utm_campaign"].some((k) =>
+      params.has(k),
+    );
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem("zoum_intro_seen") === "1";
+      sessionStorage.setItem("zoum_intro_seen", "1");
+    } catch {
+      // Storage blocked: fall through and show the intro once.
+    }
+    if (window.location.pathname !== "/" || fromCampaign || seen) {
+      setShow(false);
+      return;
+    }
     document.body.style.overflow = "hidden";
     const t = setTimeout(() => setShow(false), 2200);
     return () => {

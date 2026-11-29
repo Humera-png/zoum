@@ -90,17 +90,17 @@ const structuredData = {
   name: "ZOUM Consultancy",
   alternateName: ["ZOUM Placement Services", "Zoom Consultancy", "ZOUM"],
   description:
-    "ZOUM Consultancy has its head office in Jaipur and a branch office in Ahmedabad. We place candidates in jobs across India, run BPO operations, train talent, and build AI automation, AI agents, websites, and custom software for businesses.",
+    "ZOUM Consultancy builds AI automation, AI agents, custom software, mobile apps, websites and marketing, and runs outsourced BPO work, for businesses worldwide. From our head office in Jaipur and branch in Ahmedabad, we also run career courses and place candidates in jobs across India.",
   url: "https://zoumconsultancy.com",
   logo: "https://zoumconsultancy.com/assets/zoum-logo.png",
   email: "contact@zoumconsultancy.com",
-  telephone: "+91-8360971791",
+  telephone: "+91-8306971791",
   contactPoint: [
     {
       "@type": "ContactPoint",
-      telephone: "+91-8360971791",
+      telephone: "+91-8306971791",
       contactType: "customer service",
-      areaServed: "IN",
+      areaServed: "Worldwide",
     },
   ],
   address: {
@@ -112,6 +112,7 @@ const structuredData = {
     addressCountry: "IN",
   },
   areaServed: [
+    "Worldwide",
     { "@type": "City", name: "Jaipur" },
     { "@type": "City", name: "Ahmedabad" },
     { "@type": "Country", name: "India" },
@@ -152,27 +153,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ZOUM Consultancy: Jobs, Courses & AI | Jaipur & Ahmedabad" },
+      { title: "ZOUM Consultancy: AI, IT, BPO & Careers | India & Worldwide" },
       {
         name: "description",
         content:
-          "ZOUM Consultancy: head office in Jaipur, branch office in Ahmedabad, serving all of India. 700+ job placements, plus AI automation, AI agents, website development, social media, BPO, and business consultancy for businesses.",
+          "AI automation, software, websites, marketing and BPO outsourcing for businesses worldwide, plus career courses and 700+ job placements from Jaipur and Ahmedabad.",
       },
       { name: "robots", content: "index, follow" },
       {
         name: "keywords",
         content:
-          "business consultancy Jaipur, recruitment agency Jaipur, recruitment agency Ahmedabad, placement agency Ahmedabad, placement services India, job consultancy, IT consultancy, AI automation agency, AI agents development, website development company, software development India, ZOUM",
+          "AI automation agency, AI agents development, software development company India, offshore BPO services, website development company, social media marketing agency, business consultancy, recruitment agency Jaipur, placement agency Ahmedabad, ZOUM",
       },
       {
         property: "og:title",
         content:
-          "ZOUM Consultancy | Business Consultancy, Recruitment & IT Services | Jaipur, India",
+          "ZOUM Consultancy | AI, IT, BPO & Business Services | India & Worldwide",
       },
       {
         property: "og:description",
         content:
-          "Jaipur's consultancy: job placement across India, plus AI automation, AI agents, website development, and business consultancy.",
+          "AI automation, AI agents, software, websites and BPO outsourcing for businesses worldwide, plus career courses and job placement in India.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://zoumconsultancy.com" },
@@ -182,12 +183,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "ZOUM Consultancy | Business Consultancy, Recruitment & IT Services",
+        content: "ZOUM Consultancy | AI, IT, BPO & Business Services",
       },
       {
         name: "twitter:description",
         content:
-          "Jaipur consultancy: job placement, AI automation, AI agents, website & software development, business consultancy.",
+          "AI automation, software, websites and BPO outsourcing for businesses worldwide, plus careers and placement in India.",
       },
       { name: "twitter:image", content: "https://zoumconsultancy.com/assets/zoum-logo.png" },
     ],
@@ -237,6 +238,7 @@ import { OfferBanner } from "@/components/OfferBanner";
 import { IntroScreen } from "@/components/IntroScreen";
 import { GradientCursor } from "@/components/GradientCursor";
 import { CLERK_PUBLISHABLE_KEY } from "@/lib/clerk";
+import { installContactClickTracking } from "@/lib/analytics";
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
@@ -246,6 +248,9 @@ function RootComponent() {
   React.useEffect(() => {
     document.querySelectorAll("[data-static-head]").forEach((el) => el.remove());
   }, []);
+
+  // Count WhatsApp, phone and email clicks as conversions in Analytics.
+  React.useEffect(() => installContactClickTracking(), []);
 
   const app = (
     <QueryClientProvider client={queryClient}>

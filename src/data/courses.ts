@@ -22,6 +22,9 @@ export interface Course {
   modules: CourseModule[];
   pros?: string[]; // shown as a bullet list on the course page, if present
   terms?: string[]; // Terms & Conditions bullets, shown on the course page, if present
+  // Day-by-day plan students follow after the live masterclass, shown on the
+  // course page, if present.
+  launchPlan?: { title: string; task: string }[];
   image: string;
   // CSS object-position for the card/ad thumbnail crop, e.g. "50% 20%".
   // Only needed for photos where the default center crop cuts off faces —
@@ -67,6 +70,36 @@ export const courses: Course[] = [
       "Placement assistance and guidance from a team that's done this before",
     ],
     terms: MASTERCLASS_TERMS,
+    launchPlan: [
+      {
+        title: "Choose your track",
+        task: "Decide between voice, non-voice and chat, then list 10 companies hiring for that track in your city.",
+      },
+      {
+        title: "Write a one-page BPO resume",
+        task: "Build a short, clean resume using what you learned in the masterclass: your track, your languages and your typing speed.",
+      },
+      {
+        title: "Record your 60-second introduction",
+        task: "Record yourself introducing yourself on your phone, listen back, and record it again until it sounds natural.",
+      },
+      {
+        title: "Practise the skills test",
+        task: "Non-voice and chat: practise typing speed and accuracy. Voice: practise spoken English, listening and clear pronunciation.",
+      },
+      {
+        title: "The angry-customer round",
+        task: "Practise the scenario questions BPO interviewers ask, such as handling an upset customer or a call you can't solve.",
+      },
+      {
+        title: "Do a full mock interview",
+        task: "Run a complete mock interview with a friend or family member, and record it so you can see what to improve.",
+      },
+      {
+        title: "Apply",
+        task: "Apply to the 10 companies on your list, and use ZOUM's placement assistance for more openings.",
+      },
+    ],
     image: "/assets/bpo-career-masterclass.jpg",
     imagePosition: "50% 15%",
   },

@@ -32,16 +32,16 @@ import {
 export const Route = createFileRoute("/services/website-development")({
   head: () => ({
     meta: [
-      { title: "Website Development Company in Jaipur & Ahmedabad | ZOUM" },
+      { title: "Website Development & SEO Company, India & Worldwide | ZOUM" },
       {
         name: "description",
         content:
-          "Website development company in Jaipur and Ahmedabad: business websites, e-commerce, web apps and SEO for businesses across India. Websites from ₹9,999.",
+          "Website development and SEO for businesses worldwide: business websites, e-commerce and web apps by an India-based team. Websites in India from ₹9,999.",
       },
       {
         name: "keywords",
         content:
-          "website development company Jaipur, website development Ahmedabad, website design Jaipur, web development company India, e-commerce website development, web app development Jaipur, SEO services Jaipur, SEO services Ahmedabad, SEO company India, local SEO",
+          "website development company, web development company India, SEO services, website development company Jaipur, website development Ahmedabad, website design Jaipur, web development company India, e-commerce website development, web app development Jaipur, SEO services Jaipur, SEO services Ahmedabad, SEO company India, local SEO",
       },
       {
         property: "og:title",
@@ -111,7 +111,7 @@ const pageFaqs = [
   },
   {
     q: "Do you offer SEO services?",
-    a: "Yes. We do SEO for new and existing websites in Jaipur, Ahmedabad and across India: fixing technical issues that stop Google reading your site, page titles and descriptions, service and location pages, content, Google Business Profile, Search Console setup and monthly reporting. Our Business website plan includes SEO setup, and ongoing SEO is quoted after a free review of your site.",
+    a: "Yes. We do SEO for new and existing websites for businesses worldwide, including in Jaipur, Ahmedabad and across India: fixing technical issues that stop Google reading your site, page titles and descriptions, service and location pages, content, Google Business Profile, Search Console setup and monthly reporting. Our Business website plan includes SEO setup, and ongoing SEO is quoted after a free review of your site.",
   },
   {
     q: "Can you also manage our social media?",
@@ -122,8 +122,8 @@ const pageFaqs = [
     a: "Yes. We build sites that are easy for your team to update, and we also offer ongoing maintenance and support if you'd rather we handle it.",
   },
   {
-    q: "Do you build websites for businesses in Ahmedabad?",
-    a: "Yes. We work with businesses in Jaipur and Ahmedabad, and with clients across India.",
+    q: "Do you build websites for businesses outside India?",
+    a: "Yes. We build websites and do SEO remotely for clients worldwide, including the US, the UK, Europe, the Middle East and Australia, and invoice international clients in US dollars or another agreed currency. We also work with businesses in Jaipur, Ahmedabad and across India.",
   },
 ];
 
@@ -284,12 +284,13 @@ function WebsiteDevelopmentPage() {
       <PageBackdrop />
       <ServiceSchema
         name="Website Development & SEO"
-        description="Website, web app, and e-commerce development plus SEO, for businesses in Jaipur, Ahmedabad and across India."
+        description="Website, web app, and e-commerce development plus SEO, for businesses worldwide."
         url="https://zoumconsultancy.com/services/website-development"
+        worldwide
       />
       <div className="max-w-7xl mx-auto relative z-10">
         <PageHeader
-          pill="Website Development Company in Jaipur & Ahmedabad"
+          pill="Website Development & SEO · India & Worldwide"
           title="A Digital Presence"
           italic="That Actually Holds Up."
           sub="Fast, modern websites, online stores and web apps that load quickly, work on every phone, and are built to be found on Google."
@@ -477,7 +478,7 @@ function WebsiteDevelopmentPage() {
 
             <CitiesSection
               intro={
-                "We build websites for businesses in Jaipur and Ahmedabad, and for clients anywhere in India."
+                "We build websites for businesses worldwide, working remotely in your time zone."
               }
             />
 

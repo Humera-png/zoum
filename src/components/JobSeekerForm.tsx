@@ -4,6 +4,7 @@ import { z } from "zod";
 import { ArrowUpRight, Check, Loader2 } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
 import { useJobSeekerForm } from "../hooks/useJobSeekerForm";
+import { track } from "@/lib/analytics";
 
 const schema = z.object({
   fullName: z.string().trim().min(2, "Name must be at least 2 characters").max(100),
@@ -79,6 +80,7 @@ export function JobSeekerForm() {
     const success = await sendApplication({ ...result.data, resume });
 
     if (success) {
+      track("generate_lead", { form_name: "job_seeker" });
       setFormData(emptyFormValues);
       setResume(null);
       formRef.current?.reset();

@@ -4,6 +4,7 @@ import { z } from "zod";
 import { ArrowUpRight, Check, Loader2, X } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
 import { useHireTalentForm } from "../hooks/useHireTalentForm";
+import { track } from "@/lib/analytics";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(100),
@@ -71,6 +72,7 @@ export function HireTalentModal({ open, onClose }: { open: boolean; onClose: () 
     const success = await sendRequest(result.data);
 
     if (success) {
+      track("generate_lead", { form_name: "hire_talent" });
       setFormData(emptyFormValues);
       formRef.current?.reset();
       setTimeout(onClose, 1200);

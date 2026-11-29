@@ -7,17 +7,17 @@ import { PageBackdrop } from "@/components/PageBackdrop";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact ZOUM Consultancy | Jaipur & Ahmedabad" },
+      { title: "Contact ZOUM Consultancy | Free Strategy Call" },
       {
         name: "description",
         content:
-          "Contact ZOUM Consultancy in Jaipur and Ahmedabad for a free strategy call about hiring, careers, AI or your website. We reply within 24 hours.",
+          "Contact ZOUM Consultancy for a free strategy call about AI, software, your website, BPO, hiring or careers. Clients worldwide. We reply within 24 hours.",
       },
       { property: "og:title", content: "Contact ZOUM Consultancy | Book a Free Strategy Call" },
       {
         property: "og:description",
         content:
-          "Reach out to ZOUM Consultancy in Jaipur. Business strategy, career advisory, social media, and AI services. We respond within 24 hours.",
+          "Reach out to ZOUM Consultancy. AI, software, BPO, social media, business strategy and career services, for clients worldwide. We respond within 24 hours.",
       },
     ],
     links: [{ rel: "canonical", href: "https://zoumconsultancy.com/contact" }],
@@ -78,9 +78,9 @@ function ContactPage() {
                     One Office, Full Focus
                   </div>
                   <p className="mt-1 text-sm leading-relaxed text-slate-900">
-                    ZOUM operates from a single Jaipur headquarters, combining strategy, socialmedia
-                    and talent delivery under one roof. This focused base ensures faster decisions,
-                    stronger local insight and a more personal client experience.
+                    ZOUM runs from its Jaipur headquarters, with a branch in Ahmedabad, combining strategy,
+                    technology, social media and talent delivery under one team. We work remotely with
+                    businesses worldwide and schedule calls in your working hours.
                   </p>
                 </div>
               </div>
@@ -94,7 +94,7 @@ function ContactPage() {
                 },
                 {
                   icon: Phone,
-                  label: "+91 8360971791 · +91 7665521538",
+                  label: "+91 8306971791 · +91 7665521538",
                   sub: "Mon-Fri · 10am – 7pm IST.",
                 },
               ].map((c, i) => (
