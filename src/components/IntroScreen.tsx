@@ -1,8 +1,12 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
+import { useRouterState } from "@tanstack/react-router";
 
 export function IntroScreen() {
-  const [show, setShow] = useState(true);
+  // Decided from the route so the prerendered HTML of every other page has no
+  // white overlay: visitors see content before the JavaScript has loaded.
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const [show, setShow] = useState(pathname === "/");
 
   useEffect(() => {
     if (!show) return;

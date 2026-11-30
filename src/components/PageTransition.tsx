@@ -5,7 +5,10 @@ import { useRouterState } from "@tanstack/react-router";
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
-    <AnimatePresence mode="wait">
+    // initial={false}: the first page renders fully visible (also in the
+    // prerendered HTML), so nothing is hidden while the JavaScript loads.
+    // Later route changes still animate.
+    <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={pathname}
         initial={{ opacity: 0, y: 24 }}

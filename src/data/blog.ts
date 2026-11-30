@@ -6,6 +6,7 @@ import { ahmedabadGuides } from "./blog-ahmedabad";
 import { marketingGuides } from "./blog-marketing";
 import { expansions } from "./blog-expansions";
 import { itGuides } from "./blog-it";
+import { serviceGuides } from "./blog-services";
 
 export type Block =
   | { type: "p"; text: string }
@@ -349,6 +350,7 @@ export const posts: Post[] = [
   ...ahmedabadGuides,
   ...marketingGuides,
   ...itGuides,
+  ...serviceGuides,
 ].map(
   expand,
 );
