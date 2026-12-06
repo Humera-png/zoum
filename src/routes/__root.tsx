@@ -87,6 +87,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+  "@id": "https://zoumconsultancy.com/#organization",
   name: "ZOUM Consultancy",
   alternateName: ["ZOUM Placement Services", "Zoom Consultancy", "ZOUM"],
   description:
@@ -146,6 +147,19 @@ const structuredData = {
     "https://www.linkedin.com/company/zoum-consultancy/",
     "https://www.instagram.com/zoumplacementservices",
   ],
+};
+
+// Tells Google the site's name, so results show "ZOUM Consultancy" and
+// misspelt brand searches ("zoom consultancy") resolve to this site.
+const websiteData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://zoumconsultancy.com/#website",
+  name: "ZOUM Consultancy",
+  alternateName: ["ZOUM", "Zoum Consultancy", "Zoom Consultancy"],
+  url: "https://zoumconsultancy.com/",
+  publisher: { "@id": "https://zoumconsultancy.com/#organization" },
+  inLanguage: "en",
 };
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
@@ -221,6 +235,10 @@ function RootShell({ children }: { children: React.ReactNode }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteData) }}
       />
       {children}
       <Scripts />

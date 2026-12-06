@@ -106,11 +106,12 @@ export const serviceGuides: Post[] = [
   // ───────────── AI agents and chatbots ─────────────
   {
     slug: "whatsapp-chatbot-for-business",
-    seoTitle: "WhatsApp Chatbot for Business: How It Works",
+    seoTitle: "WhatsApp Chatbot for Business: How a WhatsApp Bot Works",
     title: "WhatsApp Chatbot for Business: How It Works and When You Need One",
     description:
-      "What a WhatsApp chatbot can do for a business, how the WhatsApp Business Platform works, rule-based vs AI chatbots, and how to plan one that customers like.",
+      "What a WhatsApp bot can do for a business, how the WhatsApp Business Platform works, rule-based vs AI chatbots, and how to plan one that customers like.",
     date: D,
+    updated: "2026-12-05",
     category: "AI & Business",
     readMinutes: 6,
     body: [
@@ -177,6 +178,14 @@ export const serviceGuides: Post[] = [
       {
         q: "Can ZOUM build a chatbot for my business?",
         a: "Yes. ZOUM builds AI agents and chatbots for websites, WhatsApp and social media, for businesses in India and worldwide.",
+      },
+      {
+        q: "What is a WhatsApp bot for business?",
+        a: "A WhatsApp bot is software connected to your business's WhatsApp number through the WhatsApp Business Platform. It replies to customers automatically, answers common questions, collects details such as orders or bookings, and passes the chat to a person when needed.",
+      },
+      {
+        q: "Is a WhatsApp chatbot the same as a WhatsApp bot?",
+        a: "Yes. People use both names for the same thing: automated replies on a business WhatsApp number. Some are simple menus with set answers; others use AI to understand free-text questions.",
       },
     ],
   },
@@ -648,7 +657,7 @@ export const serviceGuides: Post[] = [
         type: "links",
         title: "Related",
         links: [
-          SOCIAL,
+          { label: "Hire ZOUM as your social media marketing consultant or agency", to: "/services/social-media-marketing" },
           { label: "What does a social media marketing agency do?", to: "/blog/what-does-a-social-media-marketing-agency-do" },
           { label: "Social media marketing for small businesses", to: "/blog/social-media-marketing-for-small-business" },
           CONTACT,
@@ -901,11 +910,12 @@ export const serviceGuides: Post[] = [
   // ───────────── Business consultancy ─────────────
   {
     slug: "when-to-hire-a-business-consultant",
-    seoTitle: "When to Hire a Business Consultant: 8 Signs",
+    seoTitle: "When to Hire a Business Consultant or Advisor: 8 Signs",
     title: "When Should a Small Business Hire a Business Consultant? 8 Signs",
     description:
-      "Eight signs it's time to bring in a business consultant, what a consultant actually does, and how to get real value from the engagement.",
+      "Eight signs it's time to hire a business consultant or business advisor, what they actually do, and how to get real value from the engagement.",
     date: D,
+    updated: "2026-12-05",
     category: "Business",
     readMinutes: 5,
     body: [
@@ -965,6 +975,14 @@ export const serviceGuides: Post[] = [
         a: "A consultant analyses the business and builds a plan, often helping implement it. A coach mainly works with the owner on decisions, habits and accountability.",
       },
       {
+        q: "When should I hire a business advisor?",
+        a: "Hire a business advisor when growth stalls and you can't see why, when you face a big decision such as a new market or a large hire, when costs rise faster than sales, or when you're too busy running the business to plan it.",
+      },
+      {
+        q: "Is a business advisor the same as a business consultant?",
+        a: "The terms overlap. An advisor often gives ongoing guidance to the owner over months, while a consultant usually takes on a defined project with a set scope, plan and deliverables.",
+      },
+      {
         q: "Can a small business afford a business consultant?",
         a: "Many consultants offer focused, short engagements on one problem, which keeps the cost proportional to the business. Agree the scope and fee in writing first.",
       },
@@ -978,11 +996,12 @@ export const serviceGuides: Post[] = [
   // ───────────── Courses (local) ─────────────
   {
     slug: "hr-course-in-jaipur",
-    seoTitle: "HR Course in Jaipur: What You'll Learn and Jobs",
+    seoTitle: "HR Course Guide: What You Learn and HR Jobs for Freshers",
     title: "HR Course in Jaipur: What You'll Learn, Who It's For and the Jobs It Leads To",
     description:
-      "What an HR course covers, who should take one, the entry-level HR jobs it prepares you for, and how to choose an HR course in Jaipur or online.",
+      "What an HR course covers, who it suits, the entry-level HR jobs it leads to, and how to choose one. Plus where to join a practical HR course in Jaipur or online.",
     date: D,
+    updated: "2026-12-05",
     category: "Courses",
     readMinutes: 5,
     body: [
@@ -1028,13 +1047,13 @@ export const serviceGuides: Post[] = [
       },
       {
         type: "p",
-        text: "ZOUM's Step Into HR course runs for one month, with live weekend classes, practical weekday sessions, recordings of every class, study material, job assistance after the course, and a course completion certificate plus a 6-month internship certificate.",
+        text: "ZOUM's Step Into HR course runs for one month, with live weekend classes, practical weekday sessions, recordings of every class, study material, job assistance after the course, and a course completion certificate plus a 6-month internship certificate. Fees, dates and enrolment are on the course page.",
       },
       {
         type: "links",
         title: "Related",
         links: [
-          HR_COURSE,
+          { label: "Join the HR course in Jaipur or online", to: "/courses/hr-course" },
           { label: "HR interview questions for freshers", to: "/blog/hr-interview-questions-for-freshers" },
           CAREER,
         ],

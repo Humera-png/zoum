@@ -210,7 +210,7 @@ export const courses: Course[] = [
   },
   {
     id: "hr-course",
-    seoTitle: "HR Course in Jaipur & Ahmedabad, Live & Recorded",
+    seoTitle: "HR Course & Training in Jaipur, Ahmedabad & Online",
     seoDescription:
       "1-month HR course for freshers and students: weekend live classes, weekday practical sessions, study material, job assistance and an internship certificate.",
     title: "Step Into HR: 1-Month HR Course",

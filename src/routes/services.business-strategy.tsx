@@ -21,11 +21,11 @@ const bpoCourses = courses.filter((c) => c.page === "bpo");
 export const Route = createFileRoute("/services/business-strategy")({
   head: () => ({
     meta: [
-      { title: "Offshore BPO Services for Businesses Worldwide | ZOUM" },
+      { title: "BPO Services for Small Businesses, Worldwide | ZOUM" },
       {
         name: "description",
         content:
-          "BPO services for small businesses: outsource telecalling, chat and email support, and back-office work, or hire BPO team leaders. India-based team, clients worldwide.",
+          "Small businesses: outsource calls, chat and email support, and back-office work without hiring a team. Free discovery call, a quote for your process, regular reports.",
       },
       {
         property: "og:title",
@@ -184,7 +184,7 @@ function BpoPage() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         <PageHeader
-          pill="Offshore BPO Services & BPO Recruitment · India & Worldwide"
+          pill="BPO Services for Small Businesses & BPO Recruitment · Worldwide"
           title="Scale"
           italic="Smarter."
           sub="We run outbound calling, chat and email support, and back-office work for businesses, and recruit team leaders and international process staff for BPO companies."

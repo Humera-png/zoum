@@ -15,11 +15,11 @@ import {
 export const Route = createFileRoute("/services/social-media-marketing")({
   head: () => ({
     meta: [
-      { title: "Social Media Marketing Agency, India & Worldwide | ZOUM" },
+      { title: "Social Media Marketing Consultant & Agency, Worldwide | ZOUM" },
       {
         name: "description",
         content:
-          "Social media marketing for businesses worldwide: content, Instagram, Facebook and LinkedIn management, and Meta and LinkedIn ads, by an India-based team.",
+          "Hire a social media marketing consultant and team: strategy, content, Instagram, Facebook and LinkedIn management, and Meta and LinkedIn ads. Free first call.",
       },
       {
         name: "keywords",
@@ -128,6 +128,10 @@ const pageFaqs = [
     a: "It plans and creates your content, publishes it regularly, manages your pages and messages, runs paid ads, and reports on the results, so your social media brings in customers without taking up your own time.",
   },
   {
+    q: "Should I hire a social media marketing consultant or an agency?",
+    a: "A consultant gives you a strategy and advice, and your team does the posting. An agency also does the work: content, posting, page management and ads. ZOUM does both: we plan the strategy with you, and our team can also create the content, run the pages and manage the ads.",
+  },
+  {
     q: "How much does social media marketing cost?",
     a: "It depends on the platforms, how many posts you need each month, and whether you run ads. We quote after a free call, once we understand your goals. The ad budget you pay to Meta or LinkedIn is separate from our fee.",
   },
@@ -169,7 +173,7 @@ function SocialMediaPage() {
       />
       <div className="max-w-7xl mx-auto relative z-10">
         <PageHeader
-          pill="Social Media Marketing Agency · India & Worldwide"
+          pill="Social Media Marketing Consultant & Agency · India & Worldwide"
           title="Be Seen"
           italic="By The Right People."
           sub="Content, page management and paid campaigns on Instagram, Facebook and LinkedIn, run by one team that also builds websites, so everything points customers the same way."
