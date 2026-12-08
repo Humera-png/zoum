@@ -29,7 +29,8 @@ export function Footer() {
             </div>
             <p className="text-muted-foreground mt-4 text-sm max-w-sm leading-relaxed">
               ZOUM (pronounced "zoom") Consultancy connects businesses and professionals through
-              strategy, talent, social media, and AI. Business services worldwide, from our head office in Jaipur and branch in Ahmedabad.
+              strategy, talent, social media, and AI. Business services worldwide, from our head
+              office in Jaipur and branch in Ahmedabad.
             </p>
             <div className="flex items-center gap-2 mt-5">
               {[
@@ -53,9 +54,7 @@ export function Footer() {
           </div>
 
           <div>
-            <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-4">
-              Quick Links
-            </div>
+            <div className="text-xs font-medium text-muted-foreground mb-4">Quick Links</div>
             <ul className="space-y-2.5">
               {quickLinks.map((l) => (
                 <li key={l.to}>
@@ -75,9 +74,7 @@ export function Footer() {
           </div>
 
           <div>
-            <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-4">
-              Contact
-            </div>
+            <div className="text-xs font-medium text-muted-foreground mb-4">Contact</div>
             <ul className="space-y-3">
               <li className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 text-lime mt-0.5 shrink-0" />

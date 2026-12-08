@@ -37,9 +37,7 @@ function JobDetailPage() {
         ) : (
           <div className="grid lg:grid-cols-[1fr_320px] gap-6 items-start">
             <div className="glass-strong rounded-3xl p-8 md:p-10">
-              <div className="text-xs uppercase tracking-[0.3em] text-lime mb-3">
-                / {job.category}
-              </div>
+              <div className="text-sm font-medium text-muted-foreground mb-3">{job.category}</div>
               <h1 className="font-display text-3xl md:text-5xl tracking-tight">{job.title}</h1>
               <div className="mt-2 text-muted-foreground">{job.company}</div>
 

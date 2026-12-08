@@ -211,7 +211,7 @@ function CareerPage() {
                   transition={{ delay: i * 0.05 }}
                   className="glass rounded-2xl p-6"
                 >
-                  <div className="h-10 w-10 rounded-xl glass-strong grid place-items-center mb-4">
+                  <div className="text-lime mb-3">
                     <e.icon className="h-5 w-5 text-lime" />
                   </div>
                   <div className="font-display text-lg">{e.name}</div>

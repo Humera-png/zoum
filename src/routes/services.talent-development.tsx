@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "framer-motion";
 import { MessageCircle, Brain, Presentation, Cpu, Monitor } from "lucide-react";
 import { ServiceSubNav } from "@/components/ServiceSubNav";
 import { PageBackdrop } from "@/components/PageBackdrop";
@@ -153,8 +152,14 @@ const programs = [
 ];
 
 const companySteps = [
-  { name: "Needs call", desc: "We learn about your team, their roles, and the skills you want to improve." },
-  { name: "Training plan", desc: "We agree the topics, format, group size and schedule, and send you a quote." },
+  {
+    name: "Needs call",
+    desc: "We learn about your team, their roles, and the skills you want to improve.",
+  },
+  {
+    name: "Training plan",
+    desc: "We agree the topics, format, group size and schedule, and send you a quote.",
+  },
   {
     name: "Training sessions",
     desc: "Practical, interactive sessions in person in Jaipur or online, built around your team's real work.",
@@ -232,22 +237,17 @@ function TalentDevelopmentPage() {
                 Employee training programmes for teams in Jaipur, Ahmedabad and across India,
                 planned around your team's roles and delivered in person or online.
               </p>
-              <div className="grid md:grid-cols-2 gap-5">
-                {programs.map((p, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.05 }}
-                    className="group glass node-bloom rounded-2xl p-6"
-                  >
-                    <div className="h-10 w-10 rounded-xl glass-strong grid place-items-center mb-4 group-hover:bg-lime group-hover:text-white transition">
-                      <p.icon className="h-5 w-5" />
+              <div className="grid md:grid-cols-2 gap-x-12 border-t border-border">
+                {programs.map((p) => (
+                  <div key={p.name} className="flex gap-4 py-6 border-b border-border">
+                    <p.icon className="h-5 w-5 mt-1 shrink-0 text-lime" />
+                    <div>
+                      <h3 className="font-display text-xl">{p.name}</h3>
+                      <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
+                        {p.desc}
+                      </p>
                     </div>
-                    <h3 className="font-display text-xl">{p.name}</h3>
-                    <p className="text-sm text-muted-foreground mt-2">{p.desc}</p>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </Section>
@@ -260,7 +260,7 @@ function TalentDevelopmentPage() {
                   {flagshipCourses.length} job-ready tracks, each its own course. Pick one, see
                   what's inside, and enroll directly from that page.
                 </p>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
                   {flagshipCourses.map((course) => (
                     <CourseCard key={course.id} course={course} />
                   ))}
@@ -272,19 +272,14 @@ function TalentDevelopmentPage() {
 
             {courses.length > 0 && (
               <Section id="course-faq" title="Common Questions" kicker="/ faq">
-                <div className="space-y-4">
-                  {courseFaqs.map((f, i) => (
-                    <motion.div
-                      key={f.q}
-                      initial={{ opacity: 0, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.05 }}
-                      className="glass rounded-2xl p-6"
-                    >
+                <div className="border-t border-border">
+                  {courseFaqs.map((f) => (
+                    <div key={f.q} className="py-6 border-b border-border">
                       <h3 className="font-display text-lg">{f.q}</h3>
-                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.a}</p>
-                    </motion.div>
+                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed max-w-3xl">
+                        {f.a}
+                      </p>
+                    </div>
                   ))}
                 </div>
               </Section>

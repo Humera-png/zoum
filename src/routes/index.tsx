@@ -1,38 +1,30 @@
 import {
   motion,
-  AnimatePresence,
+  useReducedMotion,
   useScroll,
   useTransform,
-  useInView,
-  useMotionValue,
-  useSpring,
+  useMotionValueEvent,
+  type MotionValue,
 } from "framer-motion";
-import { useRef, useState, useCallback, useEffect } from "react";
+import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowUpRight,
-  Briefcase,
-  TrendingUp,
-  Users,
-  Cpu,
-  Headphones,
-  Quote,
-  Star,
-  Award,
-  Zap,
-  Layers,
-  ShieldCheck,
-  Handshake,
-  GraduationCap,
-  Globe,
-  Megaphone,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
-import { MagneticButton } from "@/components/MagneticButton";
+import { ArrowUpRight } from "lucide-react";
 import { JobSeekerForm } from "@/components/JobSeekerForm";
 import { HireTalentModal } from "@/components/HireTalentModal";
 import { courses } from "@/data/courses";
+import { HeroCollage } from "@/components/home/HeroCollage";
+import {
+  ZaiVisual,
+  AppVisual,
+  WebVisual,
+  SocialVisual,
+  BpoVisual,
+  JobsVisual,
+  StepCallVisual,
+  StepPlanVisual,
+  StepBuildVisual,
+  StepLiveVisual,
+} from "@/components/home/WorkVisuals";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -63,909 +55,526 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-// Ads its own courses in the big glass panel of the hero visual, instead of
-// leaving that space empty. Cycles a few real courses on a timer.
-const heroAdIds = [
-  "bpo-career-masterclass",
-  "it-career-masterclass",
-  "business-consultancy-masterclass",
-  "ai-ml-foundations",
-];
-const heroAdCourses = heroAdIds
-  .map((id) => courses.find((c) => c.id === id))
-  .filter((c): c is (typeof courses)[number] => Boolean(c));
+/* ZOUM homepage. Kind: service (people are hired). One idea per screen:
+   hero, business services (hover swaps the photo), how a project runs (pinned
+   chapters), careers band, statement + figures (words light up on scroll),
+   FAQ, apply form. Business services show ZOUM's own work as live UI;
+   photos marked stand-in are stock until a real team shoot. */
 
-function HeroCourseAd() {
-  const [index, setIndex] = useState(0);
-  useEffect(() => {
-    if (heroAdCourses.length < 2) return;
-    const t = setInterval(() => setIndex((i) => (i + 1) % heroAdCourses.length), 4000);
-    return () => clearInterval(t);
-  }, []);
-  const course = heroAdCourses[index];
-  if (!course) return null;
+const EASE = [0.16, 1, 0.3, 1] as const;
 
+// stand-in photographs from Pexels (free licence), until ZOUM's own team shoot
+const COURSE_PHOTO: Record<string, string> = {
+  "bpo-career-masterclass": "/assets/photos/course-bpo.jpg",
+  "it-career-masterclass": "/assets/photos/course-it.jpg",
+  "hr-course": "/assets/photos/course-hr.jpg",
+};
+
+/* ---------- small shared pieces ---------- */
+
+function Btn({
+  href,
+  children,
+  tone = "solid",
+}: {
+  href: string;
+  children: React.ReactNode;
+  tone?: "solid" | "line" | "light";
+}) {
+  const base =
+    "group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2";
+  const tones = {
+    solid: "bg-[var(--brand)] text-[var(--brand-forest)] hover:bg-[#2bd877]",
+    line: "border border-foreground/20 text-foreground hover:border-foreground/50 bg-transparent",
+    light: "bg-white text-[var(--brand-forest)] hover:bg-white/90",
+  };
   return (
-    <Link
-      to="/courses/$courseId"
-      params={{ courseId: course.id }}
-      className="group relative z-10 flex h-full w-full flex-col pointer-events-auto"
-    >
-      <div className="text-[10px] uppercase tracking-[0.25em] text-lime font-semibold inline-flex items-center gap-1.5 mb-3 shrink-0">
-        <span className="h-1.5 w-1.5 rounded-full bg-lime animate-pulse" /> Enroll now
-      </div>
-      <div className="relative flex-1 min-h-0 rounded-2xl overflow-hidden">
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={course.id}
-            src={course.image}
-            alt=""
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.6 }}
-            style={{ objectPosition: course.imagePosition || "center" }}
-            className="absolute inset-0 h-full w-full object-cover opacity-70 group-hover:opacity-85 transition-opacity duration-500"
-          />
-        </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={course.id}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.4 }}
-            className="absolute inset-x-4 bottom-4"
-          >
-            <div className="font-display text-white text-base leading-snug line-clamp-2">
-              {course.title}
-            </div>
-            <span className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-white group-hover:underline">
-              View course <ArrowUpRight className="h-3 w-3" />
-            </span>
-          </motion.div>
-        </AnimatePresence>
-      </div>
-    </Link>
+    <a href={href} className={`${base} ${tones[tone]}`}>
+      {children}
+      <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+    </a>
   );
 }
 
-function GlassVisual() {
-  const ref = useRef<HTMLDivElement>(null);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rx = useSpring(useTransform(my, [-0.5, 0.5], [12, -12]), { stiffness: 80, damping: 15 });
-  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-18, 18]), { stiffness: 80, damping: 15 });
-
-  const onMove = (e: React.MouseEvent) => {
-    const r = ref.current?.getBoundingClientRect();
-    if (!r) return;
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  };
-  const onLeave = () => {
-    mx.set(0);
-    my.set(0);
-  };
-
-  return (
-    <div
-      ref={ref}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      className="relative aspect-square w-full max-w-[560px] mx-auto"
-      style={{ perspective: 1200 }}
-    >
-      <div
-        className="ambient-orb h-72 w-72 -top-10 -left-10"
-        style={{ background: "rgba(31,203,107,0.45)" }}
-      />
-      <div
-        className="ambient-orb h-80 w-80 bottom-0 right-0"
-        style={{ background: "rgba(14,124,66,0.35)" }}
-      />
-
-      <motion.div
-        style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
-        className="relative h-full w-full"
-      >
-        {/* Center stage: the course ad gets the middle of the panel to itself */}
-        <div
-          className="absolute inset-x-10 top-28 bottom-6 rounded-3xl glass-strong overflow-hidden p-4"
-          style={{ transform: "translateZ(40px)" }}
-        >
-          <HeroCourseAd />
-        </div>
-
-        <motion.div
-          animate={{ y: [0, -10, 0] }}
-          transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut", delay: 1.6 }}
-          className="absolute top-3 left-1/2 -translate-x-1/2 glass-strong rounded-full px-4 py-2 text-[11px] font-medium text-foreground whitespace-nowrap"
-          style={{ transform: "translateZ(70px)" }}
-        >
-          5 Service Lines. One Team.
-        </motion.div>
-
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-          className="absolute top-11 left-1/2 -translate-x-[calc(100%+6px)] glass-strong rounded-2xl px-4 py-2.5 text-center"
-          style={{ transform: "translateZ(90px)" }}
-        >
-          <div className="text-[9px] uppercase tracking-wider text-muted-foreground">
-            Placements
-          </div>
-          <div className="font-display text-xl text-foreground leading-tight">700+</div>
-        </motion.div>
-        <motion.div
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className="absolute top-11 left-1/2 translate-x-[6px] glass-strong rounded-2xl px-4 py-2.5 text-center"
-          style={{ transform: "translateZ(90px)" }}
-        >
-          <div className="text-[9px] uppercase tracking-wider text-muted-foreground">Companies</div>
-          <div className="font-display text-xl text-foreground leading-tight">100+</div>
-        </motion.div>
-
-        <div className="pointer-events-none absolute inset-0 rounded-full border border-foreground/10" />
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-          className="pointer-events-none absolute inset-12 rounded-full border border-dashed border-foreground/15"
-        />
-      </motion.div>
-    </div>
-  );
-}
+/* ---------- 1. hero ---------- */
 
 function Hero() {
-  const [hireOpen, setHireOpen] = useState(false);
+  const reduce = useReducedMotion();
+  const lines = ["AI, software", "and BPO teams", "for your business."];
   return (
     <section
       id="home"
-      className="relative pt-28 md:pt-24 pb-12 md:pb-20 px-4 sm:px-6 mx-auto w-full max-w-full overflow-hidden block"
+      className="relative px-4 sm:px-6 lg:px-10 pt-28 lg:pt-32 pb-8 lg:pb-10 lg:h-[100svh] lg:min-h-[680px] lg:max-h-[1000px]"
     >
-      <div
-        className="ambient-orb h-[500px] w-[500px] top-20 -left-40"
-        style={{ background: "rgba(31,203,107,0.28)" }}
-      />
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-4 lg:gap-5 items-center relative z-10">
-        <div className="min-w-0">
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight tracking-tight whitespace-normal break-words"
-          >
-            <span className="block mb-4 font-sans text-xs uppercase tracking-[0.3em] text-lime leading-normal before:content-['/_']">
-              Business Services Worldwide &middot; Careers &amp; Placement in India
-              <span className="sr-only">:</span>
-            </span>
-            Architecting <span className="italic font-serif text-lime">Alpha</span>:
-            <br />
-            Career &amp; Business <span className="text-gradient-charcoal">Mastery.</span>
-          </motion.h1>
+      <div className="mx-auto max-w-[1360px] h-full grid lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-14">
+        <div className="flex flex-col justify-center lg:pb-10">
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={reduce ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="mt-5 md:mt-7 text-base md:text-lg text-muted-foreground max-w-xl"
+            transition={{ duration: 0.6, ease: EASE }}
+            className="t-label"
           >
-            ZOUM Consultancy scales companies and accelerates careers through data-driven strategy,
-            clear execution, and no wasted time.
+            Since 2020 · 700+ placements · Jaipur, Ahmedabad and worldwide
+          </motion.p>
+          <h1 className="mt-6 t-display lg:!text-[clamp(3.5rem,1rem+4.2vw,5.9rem)]">
+            {lines.map((l, i) => (
+              <span key={l} className="block overflow-hidden pb-[0.08em]">
+                <motion.span
+                  className={`block ${i === 2 ? "italic text-[var(--brand-deep)]" : ""}`}
+                  initial={reduce ? false : { y: "105%" }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.9, delay: 0.1 + i * 0.09, ease: EASE }}
+                >
+                  {l}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.45, ease: EASE }}
+            className="mt-7 max-w-[34rem] t-lead"
+          >
+            We build AI chatbots, automations, software and websites, run your calls and chat
+            support, and train freshers for their first job, with placement assistance.
           </motion.p>
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={reduce ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            className="mt-7 md:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4"
+            transition={{ duration: 0.7, delay: 0.55, ease: EASE }}
+            className="mt-8 flex flex-col sm:flex-row gap-3"
           >
-            <MagneticButton
-              href="/contact"
-              className="btn-lime w-full md:w-auto font-semibold px-7 py-4 rounded-full inline-flex items-center justify-center text-white"
-            >
-              Apply Here <ArrowUpRight className="h-4 w-4" />
-            </MagneticButton>
+            <Btn href="/contact">Book a free consultation</Btn>
+            <Btn href="#careers" tone="line">
+              Find a course or job
+            </Btn>
+          </motion.div>
+        </div>
+
+        <motion.div
+          initial={reduce ? false : { clipPath: "inset(10% 6% 10% 6% round 28px)" }}
+          animate={{ clipPath: "inset(0% 0% 0% 0% round 28px)" }}
+          transition={{ duration: 1.1, delay: 0.1, ease: EASE }}
+          className="relative aspect-[600/680] max-h-[78svh] lg:aspect-auto lg:max-h-none lg:h-full"
+        >
+          <HeroCollage />
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 2. business services: hover a row, the work on the right changes ---------- */
+
+const services = [
+  {
+    title: "Websites and SEO",
+    body: "Fast websites built to rank on Google and Google Maps and to turn visits into enquiries.",
+    to: "/services/website-development" as const,
+    Visual: WebVisual,
+  },
+  {
+    title: "Social media marketing",
+    body: "Content, page management and paid campaigns on Instagram, Facebook and LinkedIn.",
+    to: "/services/social-media-marketing" as const,
+    Visual: SocialVisual,
+  },
+  {
+    title: "BPO: calls, chat, email, back office",
+    body: "Telecalling, customer support and data work run by our team, with regular reports.",
+    to: "/services/bpo-operations" as const,
+    Visual: BpoVisual,
+  },
+  {
+    title: "AI chatbots, agents and automation",
+    body: "WhatsApp and website chatbots, AI agents and n8n workflows that do the repetitive work.",
+    to: "/services/ai-automation" as const,
+    Visual: ZaiVisual,
+  },
+  {
+    title: "Custom software and mobile apps",
+    body: "Dashboards, internal tools and Android and iOS apps, built around how your team works.",
+    to: "/services/software-development" as const,
+    Visual: AppVisual,
+  },
+  {
+    title: "Find a job, with placement assistance",
+    body: "For job seekers in Jaipur, Ahmedabad and online: we review your profile, prepare you for interviews and match you with openings.",
+    to: "/services/career" as const,
+    Visual: JobsVisual,
+  },
+];
+
+function Services() {
+  const [active, setActive] = useState(0);
+  const [hireOpen, setHireOpen] = useState(false);
+  return (
+    <section id="services" className="relative px-4 sm:px-6 lg:px-10 py-24 lg:py-32">
+      <div className="mx-auto max-w-[1360px] grid lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16">
+        <div>
+          <p className="t-label">For businesses worldwide and job seekers in India</p>
+          <h2 className="mt-5 t-h2">What we build, run and find for you</h2>
+          <ul className="mt-10 border-t border-foreground/10">
+            {services.map((s, i) => (
+              <li key={s.to} className="border-b border-foreground/10">
+                <Link
+                  to={s.to}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  className="group grid grid-cols-[2.25rem_1fr_auto] items-start gap-x-3 py-5 md:py-6"
+                >
+                  <span className="pt-1.5 text-sm tabular-nums text-muted-foreground">
+                    0{i + 1}
+                  </span>
+                  <span>
+                    <span
+                      className={`block t-h3 md:!text-[2rem] transition-colors duration-300 ${
+                        active === i
+                          ? "text-foreground"
+                          : "text-foreground/45 max-lg:text-foreground"
+                      } group-hover:text-foreground`}
+                    >
+                      {s.title}
+                    </span>
+                    <span
+                      className={`grid transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${
+                        active === i
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "max-lg:grid-rows-[1fr] lg:grid-rows-[0fr] lg:opacity-0"
+                      }`}
+                    >
+                      <span className="overflow-hidden">
+                        <span className="block pt-2 max-w-md text-[15px] leading-relaxed text-muted-foreground">
+                          {s.body}
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+                  <ArrowUpRight
+                    className={`mt-2 h-6 w-6 transition duration-300 ${
+                      active === i
+                        ? "text-[var(--brand-deep)] translate-x-0.5 -translate-y-0.5"
+                        : "text-foreground/25"
+                    }`}
+                  />
+                  <span className="lg:hidden col-span-3 relative mt-5 block aspect-[4/5] sm:aspect-[4/3] overflow-hidden rounded-[22px]">
+                    <s.Visual />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Btn href="/contact">Book a free consultation</Btn>
             <button
               type="button"
               onClick={() => setHireOpen(true)}
-              className="w-full md:w-auto glass px-7 py-4 rounded-full text-sm font-semibold text-foreground hover:bg-white transition inline-flex items-center justify-center"
+              className="link-draw text-[15px] font-semibold"
             >
-              Hire Talent
+              Hiring staff? Tell us the role
             </button>
-          </motion.div>
+          </div>
         </div>
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <GlassVisual />
-        </motion.div>
+
+        <div className="relative hidden lg:block">
+          <div className="sticky top-28 aspect-[4/4.6] overflow-hidden rounded-[28px]">
+            {services.map((s, i) => (
+              <div
+                key={s.to}
+                aria-hidden
+                className={`absolute inset-0 transition-[opacity,transform] duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${
+                  active === i
+                    ? "opacity-100 scale-100"
+                    : "opacity-0 scale-[1.04] pointer-events-none"
+                }`}
+              >
+                <s.Visual />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
       <HireTalentModal open={hireOpen} onClose={() => setHireOpen(false)} />
     </section>
   );
 }
 
-const sectors = [
-  { label: "Job Placement", icon: Briefcase },
-  { label: "KPO", icon: Headphones },
-  { label: "BPO", icon: TrendingUp },
-  { label: "L&D", icon: GraduationCap },
-  { label: "Website Development", icon: Globe },
-  { label: "Social Media", icon: Users },
-  { label: "AI & IT Services", icon: Cpu },
-  { label: "Business Consultancy", icon: Handshake },
-];
+/* ---------- 3. how a project runs: pinned chapters ---------- */
 
-function SectorsStrip() {
-  const row = [...sectors, ...sectors];
-  return (
-    <section
-      aria-label="Sectors we serve"
-      className="relative py-6 md:py-8 border-y border-border bg-white/40 backdrop-blur overflow-hidden"
-    >
-      <div className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground text-center mb-4 px-6">
-        / Consultancy services across every sector
-      </div>
-      <div className="relative w-full max-w-full overflow-hidden block">
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-background to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-background to-transparent z-10" />
-        <motion.div
-          className="flex gap-3 whitespace-nowrap"
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-        >
-          {row.map((s, i) => (
-            <motion.div
-              key={`${s.label}-${i}`}
-              animate={{ y: [0, -6, 0] }}
-              transition={{
-                duration: 2.6,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: (i % sectors.length) * 0.15,
-              }}
-              className="group inline-flex items-center justify-center gap-2 w-[230px] shrink-0 border border-slate-200/50 px-4 py-3 mx-1 h-16 rounded-xl shadow-sm transition-all duration-500 cursor-default hover:border-emerald-500/40 hover:shadow-[0_0_20px_rgba(16,185,129,0.15)]"
-              style={{
-                background:
-                  "linear-gradient(135deg, rgba(255,255,255,0.85), rgba(31,203,107,0.08))",
-              }}
-            >
-              <motion.span
-                animate={{ rotate: [0, 12, 0] }}
-                transition={{
-                  duration: 2.6,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: (i % sectors.length) * 0.15,
-                }}
-                className="shrink-0 grid place-items-center h-6 w-6 rounded-full bg-lime/15 group-hover:bg-lime group-hover:text-white transition"
-              >
-                <s.icon className="h-3.5 w-3.5 text-lime group-hover:text-white transition" />
-              </motion.span>
-              <span className="text-sm font-medium text-foreground whitespace-nowrap">
-                {s.label}
-              </span>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-const services = [
+const steps = [
   {
-    icon: Briefcase,
-    title: "Find Job",
-    headline: "Get Noticed For Bigger Roles.",
-    body: "Stand out for roles you're already qualified for, and negotiate better pay once you get there.",
-    to: "/services/career" as const,
-    img: "/assets/interview-handshake.jpg",
+    name: "A free call",
+    desc: "You tell us the job: a chatbot, an app, a support desk. We ask about your tools, team and timeline.",
+    Visual: StepCallVisual,
   },
   {
-    icon: GraduationCap,
-    title: "Learning and Development (L&D)",
-    headline: "Skills That Get You Noticed.",
-    body: "Corporate training for teams, and job-ready BPO, IT, consultancy and AI courses for individuals.",
-    to: "/services/talent-development" as const,
-    img: "/assets/lnd-instructor.jpg",
+    name: "A written plan and quote",
+    desc: "You get the scope, the steps and a fixed quote in writing before any work starts.",
+    Visual: StepPlanVisual,
   },
   {
-    icon: Cpu,
-    title: "AI and IT Services",
-    headline: "Let AI Handle the Busywork.",
-    body: "AI agents, automation, and custom software that take repetitive work off your team's plate.",
-    to: "/services/ai-automation" as const,
-    img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+    name: "We build and test",
+    desc: "Our team builds it, tests it with your real data, and shows you each stage as it's ready.",
+    Visual: StepBuildVisual,
   },
   {
-    icon: Globe,
-    title: "Website Development & SEO",
-    headline: "A Digital Presence That Converts.",
-    body: "Fast, modern websites built to rank on Google and Google Maps, and to turn visitors into enquiries.",
-    to: "/services/website-development" as const,
-    img: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
-    icon: Megaphone,
-    title: "Social Media Marketing",
-    headline: "Be Seen By The Right People.",
-    body: "Content, page management and paid campaigns on Instagram, Facebook and LinkedIn that bring real leads.",
-    to: "/services/social-media-marketing" as const,
-    img: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
-    icon: TrendingUp,
-    title: "Business Process Outsourcing",
-    headline: "Scale Without Friction.",
-    body: "Telecalling, chat and email support, and back-office work run by our team, plus BPO hiring.",
-    to: "/services/bpo-operations" as const,
-    img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+    name: "Live, with reports",
+    desc: "It goes live, and we keep it running: fixes, changes and a regular report on what it did.",
+    Visual: StepLiveVisual,
   },
 ];
 
-function ServiceCard({ s, i }: { s: (typeof services)[number]; i: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-  const Icon = s.icon;
+function StepText({ i, active }: { i: number; active: boolean }) {
+  const s = steps[i];
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative glass rounded-3xl p-6 md:p-7 hover-glow-lime hover:-translate-y-1.5 transition-all duration-500 overflow-hidden flex flex-col h-full"
-    >
-      <div className="absolute -top-20 -right-20 h-48 w-48 rounded-full bg-lime/0 group-hover:bg-lime/30 blur-3xl transition-all duration-700" />
-      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
-        <div className="absolute -inset-y-12 -left-1/3 w-1/3 -rotate-12 bg-gradient-to-r from-transparent via-white/50 to-transparent opacity-0 group-hover:opacity-100 group-hover:translate-x-[420%] transition-all duration-1000 ease-out" />
-      </div>
-      <Link to={s.to} className="relative z-10 flex flex-col h-full">
-        <div className="relative aspect-[16/9] rounded-2xl overflow-hidden mb-5 glass-strong">
-          <img
-            src={s.img}
-            alt={s.title}
-            className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
-        </div>
-        <div className="flex items-start justify-between">
-          <div className="h-11 w-11 rounded-2xl glass-strong grid place-items-center group-hover:bg-lime group-hover:text-white transition">
-            <Icon className="h-5 w-5" />
-          </div>
-          <ArrowUpRight className="h-5 w-5 text-foreground/30 group-hover:text-foreground group-hover:rotate-45 transition" />
-        </div>
-        <div className="mt-4 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-          {s.title}
-        </div>
-        <h3 className="mt-2 font-display text-2xl md:text-3xl tracking-tight leading-tight">
-          {s.headline}
-        </h3>
-        <p className="mt-2 text-muted-foreground text-sm leading-relaxed">{s.body}</p>
-        <div className="mt-4 pt-3 border-t border-border flex items-center justify-between mt-auto">
-          <span className="text-xs font-semibold text-lime group-hover:underline">Learn more</span>
-          <ArrowUpRight className="h-4 w-4 text-lime" />
-        </div>
-      </Link>
-    </motion.div>
-  );
-}
-
-function Services() {
-  return (
-    <section id="services" className="relative px-4 sm:px-6 py-14 md:py-20">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex items-end justify-between mb-10 md:mb-12 flex-wrap gap-6"
-        >
-          <div>
-            <div className="text-xs uppercase tracking-[0.3em] text-lime mb-3">/ services</div>
-            <h2 className="font-display text-4xl md:text-6xl tracking-tight max-w-3xl leading-tight">
-              Everything you need.{" "}
-              <span className="italic font-serif text-muted-foreground">One team.</span>
-            </h2>
-          </div>
-          <div className="flex flex-col gap-2 items-start">
-            <p className="text-muted-foreground max-w-sm text-sm">
-              Strategy, talent, digital presence, and AI. Every layer of a modern, high-performance
-              enterprise.
-            </p>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-lime hover:underline"
-            >
-              Not sure which service fits? Talk to us <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-        </motion.div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map((s, i) => (
-            <ServiceCard key={s.title} s={s} i={i} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const whatSetsUsApart = [
-  {
-    icon: Users,
-    title: "Real Industry Experience",
-    body: "Our team has actually worked in the roles and industries we advise on, not just studied them.",
-  },
-  {
-    icon: Award,
-    title: "700+ Placements, Proven Results",
-    body: "A track record you can check, not a promise you have to take on faith.",
-  },
-  {
-    icon: Zap,
-    title: "Fast Response, No Delays",
-    body: "We respond within 24 hours. No multi-week onboarding before real work starts.",
-  },
-];
-
-const whyChooseUs = [
-  {
-    icon: Layers,
-    title: "One Team, Every Discipline",
-    body: "Strategy, talent, marketing, and tech under one roof, so nothing falls through the cracks.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Verified, Vetted Talent",
-    body: "Every candidate we put forward is screened and assessed before you ever see a profile.",
-  },
-  {
-    icon: Handshake,
-    title: "Built for the Long Term",
-    body: "We stay involved after the first project. Transparent communication, not a one-time transaction.",
-  },
-];
-
-function CardGrid({
-  items,
-}: {
-  items: { icon: React.ComponentType<{ className?: string }>; title: string; body: string }[];
-}) {
-  return (
-    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      {items.map((w, i) => (
-        <motion.div
-          key={w.title}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: i * 0.08 }}
-          className="glass rounded-2xl p-6 hover-glow-lime transition"
-        >
-          <div className="h-10 w-10 rounded-xl glass-strong grid place-items-center mb-4">
-            <w.icon className="h-5 w-5 text-lime" />
-          </div>
-          <div className="font-display text-lg">{w.title}</div>
-          <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{w.body}</p>
-        </motion.div>
-      ))}
+    <div className={`transition-opacity duration-500 ${active ? "opacity-100" : "opacity-35"}`}>
+      <div className="t-label tabular-nums">Step {i + 1}</div>
+      <h3 className="mt-2 t-h3">{s.name}</h3>
+      <p className="mt-2 max-w-md text-[15px] leading-relaxed text-muted-foreground">{s.desc}</p>
     </div>
   );
 }
 
-function WhyChooseZoum() {
+function HowItRuns() {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const [i, setI] = useState(0);
+  useMotionValueEvent(scrollYProgress, "change", (v) =>
+    setI(Math.min(steps.length - 1, Math.max(0, Math.floor(v * steps.length)))),
+  );
+  const bar = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
   return (
-    <section className="relative px-4 sm:px-6 py-14 md:py-20">
-      <div className="max-w-7xl mx-auto space-y-16">
-        <div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-10 md:mb-14"
-          >
-            <div className="text-xs uppercase tracking-[0.3em] text-lime mb-4">/ why zoum</div>
-            <h2 className="font-display text-4xl md:text-6xl tracking-tight leading-tight">
-              What sets us <span className="italic font-serif text-muted-foreground">apart.</span>
-            </h2>
-          </motion.div>
-          <CardGrid items={whatSetsUsApart} />
+    <section id="how-it-works" className="relative bg-[#EEF1EC]">
+      {/* desktop: the picture stays while the steps change */}
+      <div ref={ref} className={`relative hidden lg:block ${reduce ? "" : "h-[320vh]"}`}>
+        <div className={`${reduce ? "" : "sticky top-0 h-[100svh]"} px-10 py-24`}>
+          <div className="mx-auto max-w-[1360px] h-full grid grid-cols-[1fr_1.05fr] gap-16 items-center">
+            <div className="relative h-full max-h-[720px] overflow-hidden rounded-[28px]">
+              {steps.map((s, k) => (
+                <div
+                  key={s.name}
+                  aria-hidden
+                  className={`absolute inset-0 transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] ${
+                    k === i ? "opacity-100 scale-100" : "opacity-0 scale-[1.04]"
+                  }`}
+                >
+                  <s.Visual />
+                </div>
+              ))}
+            </div>
+            <div>
+              <p className="t-label">For businesses</p>
+              <h2 className="mt-5 t-h2">How a project runs</h2>
+              <div className="mt-10 grid grid-cols-[3px_1fr] gap-8">
+                <div className="relative rounded-full bg-foreground/10 overflow-hidden">
+                  <motion.div
+                    style={{ scaleY: bar }}
+                    className="absolute inset-0 origin-top bg-[var(--brand-deep)]"
+                  />
+                </div>
+                <div className="space-y-7">
+                  {steps.map((_, k) => (
+                    <StepText key={k} i={k} active={reduce ? true : k === i} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* phone and tablet: the steps as a list, each with its picture */}
+      <div className="lg:hidden px-4 sm:px-6 py-20">
+        <p className="t-label">For businesses</p>
+        <h2 className="mt-5 t-h2">How a project runs</h2>
+        <ol className="mt-10 space-y-12">
+          {steps.map((s, k) => (
+            <li key={s.name}>
+              <div
+                aria-hidden
+                className="relative aspect-[4/5] sm:aspect-[3/2] overflow-hidden rounded-[22px]"
+              >
+                <s.Visual />
+              </div>
+              <div className="mt-4">
+                <StepText i={k} active />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 4. careers band ---------- */
+
+const careerCourseIds = ["bpo-career-masterclass", "it-career-masterclass", "hr-course"];
+const careerCourses = careerCourseIds
+  .map((id) => courses.find((c) => c.id === id))
+  .filter((c): c is (typeof courses)[number] => Boolean(c));
+
+function Careers() {
+  return (
+    <section
+      id="careers"
+      className="relative bg-[var(--brand-forest)] text-white px-4 sm:px-6 lg:px-10 py-24 lg:py-32 scroll-mt-20"
+    >
+      <div className="mx-auto max-w-[1360px]">
+        <div className="grid lg:grid-cols-[1fr_1fr] gap-10 lg:gap-16 items-end">
+          <div>
+            <p className="t-label !text-[var(--brand)]">
+              For freshers and job seekers · Jaipur, Ahmedabad, online
+            </p>
+            <h2 className="mt-5 t-h2">Courses for your first job, then placement assistance</h2>
+          </div>
+          <div>
+            <p className="t-lead max-w-lg">
+              Learn BPO, IT, HR, consultancy or AI with live classes. Then we review your profile,
+              prepare you for interviews and match you with openings.
+            </p>
+            <div className="mt-7 flex flex-col sm:flex-row gap-3">
+              <Btn href="/services/talent-development" tone="light">
+                See all courses
+              </Btn>
+              <a
+                href="#apply"
+                className="group inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3.5 text-[15px] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:border-white/70 active:scale-[0.98]"
+              >
+                Apply for a job
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
+          </div>
         </div>
 
-        <div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-10 md:mb-14"
-          >
-            <div className="text-xs uppercase tracking-[0.3em] text-lime mb-4">
-              / the difference
-            </div>
-            <h2 className="font-display text-4xl md:text-6xl tracking-tight leading-tight">
-              Why <span className="italic font-serif text-muted-foreground">choose us.</span>
-            </h2>
-          </motion.div>
-          <CardGrid items={whyChooseUs} />
+        <div className="mt-14 grid sm:grid-cols-3 gap-6 lg:gap-8">
+          {careerCourses.map((c) => (
+            <Link
+              key={c.id}
+              to="/courses/$courseId"
+              params={{ courseId: c.id }}
+              className="group block transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              <div className="aspect-[4/3] overflow-hidden rounded-[22px] bg-white/10">
+                <img
+                  src={COURSE_PHOTO[c.id] ?? c.image}
+                  alt=""
+                  data-source="stand-in"
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]"
+                />
+              </div>
+              <h3 className="mt-5 t-h3">{c.title}</h3>
+              <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[var(--brand)]">
+                View course
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </Link>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-function Philosophy() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const words = "Precision over noise. Results over talk.".split(" ");
+/* ---------- 5. statement: words light up as it scrolls through ---------- */
+
+function Word({
+  w,
+  range,
+  progress,
+}: {
+  w: string;
+  range: [number, number];
+  progress: MotionValue<number>;
+}) {
+  const opacity = useTransform(progress, range, [0.18, 1]);
   return (
-    <section id="about" ref={ref} className="relative px-4 sm:px-6 py-14 md:py-20">
-      <div
-        className="ambient-orb h-96 w-96 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-        style={{ background: "rgba(31,203,107,0.18)" }}
-      />
-      <div className="max-w-5xl mx-auto text-center relative z-10">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-xs uppercase tracking-[0.3em] text-lime mb-4"
-        >
-          / our philosophy
-        </motion.div>
-        <p className="font-serif italic text-3xl sm:text-4xl md:text-6xl lg:text-7xl leading-[1.1] tracking-tight">
-          {words.map((w, i) => {
-            const start = i / words.length;
-            const end = (i + 1) / words.length;
-            const opacity = useTransform(
-              scrollYProgress,
-              [start * 0.6 + 0.1, end * 0.6 + 0.1],
-              [0.2, 1],
-            );
-            return (
-              <motion.span key={i} style={{ opacity }} className="inline-block mr-3">
-                {w}
-              </motion.span>
-            );
-          })}
+    <motion.span style={{ opacity }} className="inline-block mr-[0.25em]">
+      {w}
+    </motion.span>
+  );
+}
+
+const statement =
+  "One team builds your software, answers your customers and finds your next hire, so you deal with one company instead of five.";
+
+const reasons = [
+  ["A reply within 24 hours", "You hear back within a working day with a clear next step."],
+  [
+    "People who have done the work",
+    "Our team has worked in the roles and industries we advise on.",
+  ],
+  [
+    "Screened candidates only",
+    "Every candidate is interviewed and assessed before you see a profile.",
+  ],
+];
+
+function Statement() {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
+  const words = statement.split(" ");
+  return (
+    <section id="about" className="relative px-4 sm:px-6 lg:px-10 py-24 lg:py-36">
+      <div className="mx-auto max-w-[1360px]">
+        <h2 className="t-label">Why ZOUM</h2>
+        <p ref={ref} className="mt-8 max-w-5xl t-h2 !leading-[1.08]">
+          {reduce
+            ? statement
+            : words.map((w, k) => (
+                <Word
+                  key={k}
+                  w={w}
+                  progress={scrollYProgress}
+                  range={[k / words.length, (k + 1) / words.length]}
+                />
+              ))}
         </p>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="mt-7 text-muted-foreground max-w-xl mx-auto"
-        >
-          Founded in 2020, ZOUM Consultancy works with businesses and people who want real results,
-          not average ones.
-        </motion.p>
 
-        {/* Compact 2-col metric matrix */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ delay: 0.2 }}
-          className="mt-10 max-w-3xl mx-auto glass-strong rounded-2xl grid grid-cols-2 divide-x divide-border overflow-hidden"
-        >
-          <div className="px-6 py-7 md:py-8 text-center">
-            <div className="font-display text-3xl md:text-5xl tracking-tight text-foreground leading-none">
-              700+
-            </div>
-            <div className="mt-3 text-[10px] md:text-xs uppercase tracking-[0.25em] text-muted-foreground">
-              Placements
-            </div>
-          </div>
-          <div className="px-6 py-7 md:py-8 text-center">
-            <div className="font-display text-3xl md:text-5xl tracking-tight text-foreground leading-none">
-              ₹60–80L
-            </div>
-            <div className="mt-3 text-[10px] md:text-xs uppercase tracking-[0.25em] text-muted-foreground">
-              Highest packages (LPA)
-            </div>
-          </div>
-        </motion.div>
-
+        <div className="mt-16 lg:mt-24 grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20">
+          <dl className="grid grid-cols-3 gap-6">
+            {[
+              ["Since", "2020"],
+              ["Placements", "700+"],
+              ["Companies", "100+"],
+            ].map(([k, v]) => (
+              <div key={k}>
+                <dt className="t-label !text-foreground/60">{k}</dt>
+                <dd className="mt-3 font-display text-5xl md:text-6xl font-medium tracking-[-0.02em] tabular-nums">
+                  {v}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="grid sm:grid-cols-3 gap-8">
+            {reasons.map(([t, d]) => (
+              <li key={t}>
+                <h3 className="font-display text-xl font-medium leading-snug tracking-[-0.01em]">
+                  {t}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
         <Link
           to="/about"
-          className="mt-9 inline-flex items-center gap-2 text-sm text-foreground hover:text-lime transition"
+          className="link-draw mt-12 inline-flex items-center gap-1.5 text-[15px] font-semibold"
         >
-          Meet the advisory board <ArrowUpRight className="h-4 w-4" />
+          Meet the team and advisory board <ArrowUpRight className="h-4 w-4" />
         </Link>
       </div>
     </section>
   );
 }
 
-const testimonials = [
-  {
-    name: "Sarim J.",
-    role: "CTO, Fintech Ops",
-    service: "AI Automation and IT Services",
-    quote:
-      "ZOUM built an autonomous reconciliation agent that replaced three outsourced teams' worth of work. Easily our best investment this year.",
-  },
-  {
-    name: "Priya Malhotra",
-    role: "Founder, Series B SaaS",
-    service: "Business Process Outsourcing",
-    quote:
-      "They rebuilt our go-to-market from scratch. Eleven months later our ARR had tripled. No slide decks, just what worked.",
-  },
-  {
-    name: "Rajesh Kumar",
-    role: "VP Engineering → CTO",
-    service: "Find Job",
-    quote:
-      "ZOUM fixed my positioning and prepped me for board-level interviews. I landed the CTO role with a 2.4x compensation jump.",
-  },
-  {
-    name: "Anita R.",
-    role: "COO, Industrial Group",
-    service: "Learning and Development (L&D)",
-    quote:
-      "400 managers, one leadership program that actually stuck. Daily floor friction is gone and our team happiness score jumped 38 points.",
-  },
-  {
-    name: "Vikram S.",
-    role: "VP of Growth & Brand Strategy",
-    service: "Social Media Marketing",
-    quote:
-      "We had content but no traction. In two months, ZOUM's system hit 5M+ organic impressions and turned it into 40 qualified leads.",
-  },
-
-  /* --- Newly Added Humanized Reviews --- */
-  {
-    name: "Devika Nair",
-    role: "Head of Talent Acquisition",
-    service: "Find Job",
-    quote:
-      "ZOUM didn't dump resumes on us. They brought three vetted leaders who fit our culture from day one.",
-  },
-  {
-    name: "Marcus Chen",
-    role: "Co-Founder, E-Commerce Hub",
-    service: "Social Media Marketing",
-    quote:
-      "ZOUM rebuilt our short-form video strategy. Now TikTok and LinkedIn drive daily sales without us spending a dime on ads.",
-  },
-  {
-    name: "Rohan Deshmukh",
-    role: "VP of Infrastructure",
-    service: "AI Automation and IT Services",
-    quote:
-      "ZOUM plugged a smart data system into our workflow. Answers that took hours of digging now come back instantly.",
-  },
-  {
-    name: "Sarah Jenkins",
-    role: "Managing Director",
-    service: "Business Process Outsourcing",
-    quote:
-      "ZOUM mapped our workflow and cut the redundant steps. First time in years we're expanding without constantly putting out fires.",
-  },
-];
-function TestimonialSlide({ t }: { t: (typeof testimonials)[number] }) {
-  return (
-    <div className="glass-strong rounded-3xl p-7 md:p-10 flex flex-col h-full">
-      <div className="flex items-center justify-between">
-        <Quote className="h-7 w-7 text-lime" />
-        <div className="flex gap-0.5">
-          {[0, 1, 2, 3, 4].map((s) => (
-            <Star key={s} className="h-3.5 w-3.5 fill-[var(--brand)] text-[var(--brand)]" />
-          ))}
-        </div>
-      </div>
-      <blockquote className="mt-5 text-foreground text-lg md:text-xl leading-relaxed flex-1">
-        "{t.quote}"
-      </blockquote>
-      <div className="mt-5 pt-4 border-t border-border">
-        <div className="text-sm font-semibold text-foreground">{t.name}</div>
-        <div className="text-xs text-muted-foreground mt-0.5">{t.role}</div>
-        <div className="mt-3 inline-block text-[10px] uppercase tracking-[0.2em] text-lime border border-brand-deep/30 rounded-full px-2 py-0.5">
-          {t.service}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Testimonials() {
-  const [index, setIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
-
-  const go = useCallback((dir: number) => {
-    setDirection(dir);
-    setIndex((prev) => (prev + dir + testimonials.length) % testimonials.length);
-  }, []);
-
-  useEffect(() => {
-    const timer = setInterval(() => go(1), 7000);
-    return () => clearInterval(timer);
-  }, [go]);
-
-  return (
-    <section className="relative px-4 sm:px-6 py-14 md:py-20">
-      <div className="max-w-3xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-10 md:mb-14"
-        >
-          <div className="text-xs uppercase tracking-[0.3em] text-lime mb-4">/ real results</div>
-          <h2 className="font-display text-4xl md:text-6xl tracking-tight leading-tight">
-            Clients. Founders.{" "}
-            <span className="italic font-serif text-muted-foreground">On record.</span>
-          </h2>
-        </motion.div>
-
-        <div className="relative">
-          <div className="overflow-hidden">
-            <AnimatePresence mode="wait" custom={direction}>
-              <motion.div
-                key={index}
-                custom={direction}
-                initial={{ opacity: 0, x: direction > 0 ? 60 : -60 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: direction > 0 ? -60 : 60 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <TestimonialSlide t={testimonials[index]} />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          <button
-            aria-label="Previous testimonial"
-            onClick={() => go(-1)}
-            className="absolute top-1/2 -translate-y-1/2 -left-4 md:-left-14 h-10 w-10 rounded-full glass-strong grid place-items-center hover:bg-lime hover:text-white transition"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-          <button
-            aria-label="Next testimonial"
-            onClick={() => go(1)}
-            className="absolute top-1/2 -translate-y-1/2 -right-4 md:-right-14 h-10 w-10 rounded-full glass-strong grid place-items-center hover:bg-lime hover:text-white transition"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
-        </div>
-
-        <div className="mt-6 flex items-center justify-center gap-2">
-          {testimonials.map((t, i) => (
-            <button
-              key={t.name}
-              aria-label={`Go to testimonial ${i + 1}`}
-              onClick={() => {
-                setDirection(i > index ? 1 : -1);
-                setIndex(i);
-              }}
-              className={`h-1.5 rounded-full transition-all ${i === index ? "w-6 bg-lime" : "w-1.5 bg-foreground/20"}`}
-            />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const applySteps = [
-  {
-    step: "1",
-    title: "Search a job",
-    desc: "Browse open roles that match your background.",
-  },
-  {
-    step: "2",
-    title: "Apply",
-    desc: "Fill in your details below. Takes about two minutes.",
-  },
-  {
-    step: "3",
-    title: "Get a response",
-    desc: "We respond within 24 hours with your next step.",
-  },
-];
-
-function HowToApply() {
-  return (
-    <section className="relative px-4 sm:px-6 py-14 md:py-20">
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-10 md:mb-14"
-        >
-          <div className="text-xs uppercase tracking-[0.3em] text-lime mb-4">/ how it works</div>
-          <h2 className="font-display text-4xl md:text-6xl tracking-tight leading-tight">
-            Search. Apply.{" "}
-            <span className="italic font-serif text-muted-foreground">Get a job.</span>
-          </h2>
-        </motion.div>
-        <div className="grid sm:grid-cols-3 gap-5">
-          {applySteps.map((s, i) => (
-            <motion.div
-              key={s.step}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="glass rounded-2xl p-6 text-center"
-            >
-              <div className="h-10 w-10 rounded-full glass-strong grid place-items-center mx-auto mb-4 font-display text-lime">
-                {s.step}
-              </div>
-              <div className="font-display text-lg">{s.title}</div>
-              <p className="text-sm text-muted-foreground mt-2">{s.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Contact() {
-  return (
-    <section id="contact" className="relative px-4 sm:px-6 py-14 md:py-20">
-      <div
-        className="ambient-orb h-[400px] w-[400px] top-0 right-0"
-        style={{ background: "rgba(31,203,107,0.22)" }}
-      />
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <div className="text-xs uppercase tracking-[0.3em] text-lime mb-4">/ apply now</div>
-          <h2 className="font-display text-4xl md:text-6xl tracking-tight leading-[1]">
-            READY FOR YOUR <span className="italic font-serif text-lime">NEXT ROLE?</span>
-          </h2>
-          <p className="mt-6 text-muted-foreground max-w-md">
-            Submit your details and we'll match you with the right opportunity. No lengthy process,
-            no ghosting. Just a clear next step.
-          </p>
-          <div className="mt-6 space-y-3 text-sm text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-lime" />
-              700+ placements across every level
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-lime" />
-              Head office Jaipur, branch in Ahmedabad, pan-India coverage
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-lime" />
-              Responses within 24 hours, Mon–Fri
-            </div>
-          </div>
-          <p className="mt-4 text-sm text-muted-foreground">
-            Hiring instead?{" "}
-            <Link to="/contact" className="text-lime font-semibold hover:underline">
-              Talk to us about your business needs
-            </Link>
-            .
-          </p>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.15 }}
-        >
-          <JobSeekerForm />
-        </motion.div>
-      </div>
-    </section>
-  );
-}
+/* ---------- 6. FAQ ---------- */
 
 const faqs = [
   {
@@ -1024,31 +633,36 @@ function FAQ() {
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
   };
-
   return (
-    <section id="faq" className="relative px-4 sm:px-6 py-14 md:py-20">
+    <section id="faq" className="relative bg-[#EEF1EC] px-4 sm:px-6 lg:px-10 py-24 lg:py-32">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <div className="max-w-4xl mx-auto">
-        <div className="text-xs uppercase tracking-[0.3em] text-lime mb-3 text-center">/ faq</div>
-        <h2 className="font-display text-4xl md:text-6xl tracking-tight text-center mb-12">
-          Common questions.
-        </h2>
-        <div className="space-y-4">
-          {faqs.map((f, i) => (
-            <motion.div
-              key={f.q}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }}
-              className="glass rounded-2xl p-6"
-            >
-              <h3 className="font-display text-lg">{f.q}</h3>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.a}</p>
-            </motion.div>
+      <div className="mx-auto max-w-[1360px] grid lg:grid-cols-[1fr_1.6fr] gap-10 lg:gap-20">
+        <div>
+          <p className="t-label">FAQ</p>
+          <h2 className="mt-5 t-h2">Questions people ask us</h2>
+          <p className="mt-5 max-w-sm text-muted-foreground">
+            Something else? Ask ZAI, our assistant, or{" "}
+            <Link to="/contact" className="link-draw font-semibold text-foreground">
+              write to us
+            </Link>
+            .
+          </p>
+        </div>
+        <div className="border-t border-foreground/10">
+          {faqs.map((f) => (
+            <details key={f.q} className="faq group border-b border-foreground/10">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-[17px] md:text-lg font-semibold leading-snug">
+                {f.q}
+                <span
+                  aria-hidden
+                  className="relative mt-2 h-3.5 w-3.5 shrink-0 before:absolute before:inset-x-0 before:top-1/2 before:h-[1.5px] before:-translate-y-1/2 before:bg-current after:absolute after:inset-y-0 after:left-1/2 after:w-[1.5px] after:-translate-x-1/2 after:bg-current after:transition-transform after:duration-300 group-open:after:scale-y-0"
+                />
+              </summary>
+              <p className="pb-6 pr-10 text-[15px] leading-relaxed text-muted-foreground">{f.a}</p>
+            </details>
           ))}
         </div>
       </div>
@@ -1056,18 +670,57 @@ function FAQ() {
   );
 }
 
+/* ---------- 7. apply ---------- */
+
+function Apply() {
+  return (
+    <section id="apply" className="relative px-4 sm:px-6 lg:px-10 py-24 lg:py-32 scroll-mt-20">
+      <span id="contact" className="absolute -top-20" aria-hidden />
+      <div className="mx-auto max-w-[1360px] grid lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-20">
+        <div>
+          <p className="t-label">For job seekers</p>
+          <h2 className="mt-5 t-h2">Apply for a job</h2>
+          <p className="mt-6 max-w-md t-lead">
+            Send your details once. We read every profile and reply within 24 hours, Monday to
+            Friday, with your next step.
+          </p>
+          <ol className="mt-10 space-y-5 max-w-md">
+            {[
+              ["Send your profile", "About two minutes, with your CV if you have one."],
+              ["We review it", "We look at your skills, the roles you want and your city."],
+              ["Matching and interviews", "We share openings that fit and prepare you for them."],
+            ].map(([t, d], k) => (
+              <li key={t} className="grid grid-cols-[2rem_1fr] gap-3">
+                <span className="font-display text-lg text-[var(--brand-deep)] tabular-nums">
+                  {k + 1}
+                </span>
+                <span>
+                  <span className="block font-semibold">{t}</span>
+                  <span className="block text-sm text-muted-foreground mt-0.5">{d}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-10 text-sm text-muted-foreground">
+            Head office in Jaipur, branch in Ahmedabad, openings across India.
+          </p>
+        </div>
+        <JobSeekerForm />
+      </div>
+    </section>
+  );
+}
+
 function Index() {
   return (
-    <main className="relative overflow-x-hidden">
+    <main className="relative overflow-x-clip">
       <Hero />
-      <SectorsStrip />
       <Services />
-      <WhyChooseZoum />
-      <Philosophy />
-      <Testimonials />
-      <HowToApply />
+      <HowItRuns />
+      <Careers />
+      <Statement />
       <FAQ />
-      <Contact />
+      <Apply />
     </main>
   );
 }

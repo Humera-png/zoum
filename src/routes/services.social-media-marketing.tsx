@@ -1,6 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { PenTool, Users2, Megaphone, BarChart3, Instagram, Linkedin, Facebook, Globe } from "lucide-react";
+import {
+  PenTool,
+  Users2,
+  Megaphone,
+  BarChart3,
+  Instagram,
+  Linkedin,
+  Facebook,
+  Globe,
+} from "lucide-react";
 import { ServiceSubNav } from "@/components/ServiceSubNav";
 import { PageBackdrop } from "@/components/PageBackdrop";
 import { ServiceGuides } from "@/components/ServiceGuides";
@@ -191,9 +200,9 @@ function SocialMediaPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.05 }}
-                    className="group glass node-bloom rounded-2xl p-6"
+                    className="group glass rounded-2xl p-6"
                   >
-                    <div className="h-10 w-10 rounded-xl glass-strong grid place-items-center mb-4 group-hover:bg-lime group-hover:text-white transition">
+                    <div className="text-lime mb-3">
                       <s.icon className="h-5 w-5" />
                     </div>
                     <h3 className="font-display text-xl">{s.name}</h3>
@@ -203,7 +212,11 @@ function SocialMediaPage() {
               </div>
             </Section>
 
-            <Section id="platforms" title="The Right Platform For Your Business" kicker="/ platforms">
+            <Section
+              id="platforms"
+              title="The Right Platform For Your Business"
+              kicker="/ platforms"
+            >
               <div className="grid md:grid-cols-3 gap-5">
                 {platforms.map((p) => (
                   <div key={p.name} className="glass rounded-2xl p-6">
@@ -222,11 +235,11 @@ function SocialMediaPage() {
             <Section id="pricing" title="Pricing" kicker="/ how we quote">
               <div className="glass-strong rounded-3xl p-8 md:p-10 max-w-3xl">
                 <p className="text-muted-foreground leading-relaxed">
-                  Social media is quoted per business, because a café that needs Instagram reels
-                  and a B2B firm that needs LinkedIn need very different work. After a free call we
-                  send a monthly plan with the platforms, the number of posts, whether ads are
-                  included, and the fee. Your ad budget is paid to Meta or LinkedIn directly and is
-                  separate from our fee.
+                  Social media is quoted per business, because a café that needs Instagram reels and
+                  a B2B firm that needs LinkedIn need very different work. After a free call we send
+                  a monthly plan with the platforms, the number of posts, whether ads are included,
+                  and the fee. Your ad budget is paid to Meta or LinkedIn directly and is separate
+                  from our fee.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-4">
                   <Link

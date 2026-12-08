@@ -67,9 +67,9 @@ function AboutPage() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-xs uppercase tracking-[0.3em] text-lime"
+            className="text-sm font-medium text-muted-foreground"
           >
-            / about
+            About ZOUM
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -77,8 +77,7 @@ function AboutPage() {
             transition={{ duration: 0.8 }}
             className="mt-4 font-display text-5xl md:text-7xl tracking-tight leading-[0.95]"
           >
-            A team that's <span className="italic font-serif text-lime">done the work</span>, not
-            just consultants.
+            A team that's <span className="text-lime">done the work</span>, not just consultants.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -93,10 +92,12 @@ function AboutPage() {
 
         <section className="mt-20 max-w-3xl">
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-            ZOUM (pronounced &ldquo;zoom&rdquo;) Consultancy has its head office in Jaipur and a branch office in
-            Ahmedabad. We work with businesses worldwide and with job seekers across India. On the recruitment side, we help
-            candidates get noticed for roles they're already qualified for and negotiate better pay
-            once they get there, together with our hiring partners we've placed 700+ people over the past five years, across 100+ companies, with the highest packages reaching ₹60–80 LPA for senior roles. On the IT
+            ZOUM (pronounced &ldquo;zoom&rdquo;) Consultancy has its head office in Jaipur and a
+            branch office in Ahmedabad. We work with businesses worldwide and with job seekers
+            across India. On the recruitment side, we help candidates get noticed for roles they're
+            already qualified for and negotiate better pay once they get there, together with our
+            hiring partners we've placed 700+ people over the past five years, across 100+
+            companies, with the highest packages reaching ₹60–80 LPA for senior roles. On the IT
             side, we build AI automation and AI agents that take over repetitive work, along with
             websites and custom software that businesses actually own and can grow with, not
             something they'll need to redo in a year. Alongside that, we run talent and skills
@@ -109,9 +110,7 @@ function AboutPage() {
         <section className="mt-24">
           <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
             <div>
-              <div className="text-xs uppercase tracking-[0.3em] text-lime mb-3">
-                / advisory board
-              </div>
+              <div className="text-sm font-medium text-muted-foreground mb-3">advisory board</div>
               <h2 className="font-display text-4xl md:text-5xl tracking-tight">
                 The people behind the work.
               </h2>

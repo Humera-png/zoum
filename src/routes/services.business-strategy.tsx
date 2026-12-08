@@ -158,9 +158,9 @@ function Cards({ items }: { items: typeof outsourcing }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: i * 0.05 }}
-          className="group glass node-bloom rounded-2xl p-6"
+          className="group glass rounded-2xl p-6"
         >
-          <div className="h-10 w-10 rounded-xl glass-strong grid place-items-center mb-4 group-hover:bg-lime group-hover:text-white transition">
+          <div className="text-lime mb-3">
             <f.icon className="h-5 w-5" />
           </div>
           <h3 className="font-display text-xl">{f.name}</h3>
@@ -206,8 +206,8 @@ function BpoPage() {
           <div className="space-y-32">
             <Section id="overview" title="BPO Services for Businesses" kicker="/ outsourcing">
               <p className="text-muted-foreground max-w-2xl -mt-4 mb-8">
-                Hand repetitive calling, customer messages and data work to our team.
-                You keep control of the process and get regular reports; we handle the daily work.
+                Hand repetitive calling, customer messages and data work to our team. You keep
+                control of the process and get regular reports; we handle the daily work.
               </p>
               <Cards items={outsourcing} />
             </Section>
@@ -221,8 +221,8 @@ function BpoPage() {
               </p>
               <div className="grid md:grid-cols-2 gap-5">
                 {hiring.map((h) => (
-                  <div key={h.name} className="group glass node-bloom rounded-2xl p-6">
-                    <div className="h-10 w-10 rounded-xl glass-strong grid place-items-center mb-4 group-hover:bg-lime group-hover:text-white transition">
+                  <div key={h.name} className="group glass rounded-2xl p-6">
+                    <div className="text-lime mb-3">
                       <h.icon className="h-5 w-5" />
                     </div>
                     <h3 className="font-display text-xl">{h.name}</h3>

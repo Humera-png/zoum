@@ -72,12 +72,7 @@ export function ItServicePage(p: ItServicePageProps) {
   return (
     <main className="pt-32 px-6 pb-20 relative">
       <PageBackdrop />
-      <ServiceSchema
-        name={p.schemaName}
-        description={p.schemaDescription}
-        url={url}
-        worldwide
-      />
+      <ServiceSchema name={p.schemaName} description={p.schemaDescription} url={url} worldwide />
       <div className="max-w-7xl mx-auto relative z-10">
         <PageHeader pill={p.pill} title={p.title} italic={p.italic} sub={p.sub} />
 
@@ -94,9 +89,9 @@ export function ItServicePage(p: ItServicePageProps) {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.05 }}
-                    className="group glass node-bloom rounded-2xl p-6"
+                    className="group glass rounded-2xl p-6"
                   >
-                    <div className="h-10 w-10 rounded-xl glass-strong grid place-items-center mb-4 group-hover:bg-lime group-hover:text-white transition">
+                    <div className="text-lime mb-3">
                       <s.icon className="h-5 w-5" />
                     </div>
                     <h3 className="font-display text-xl">{s.name}</h3>

@@ -8,7 +8,7 @@
    FONTS
 ====================== */
 
-/* Clash Display is loaded from Fontshare (its official free source) in index.html. */
+/* Gambetta (headings) is loaded from Fontshare (its official free source) in index.html. */
 
 /* ======================
    THEME
@@ -27,7 +27,7 @@
 
   --radius-3xl: calc(var(--radius) + 12px);
 
-  --font-display: "Clash Display", "Inter", sans-serif;
+  --font-display: "Gambetta", Georgia, "Times New Roman", serif;
 
   --font-serif: "Instrument Serif", Georgia, serif;
 
@@ -100,32 +100,15 @@
 ====================== */
 
 @layer utilities {
+  /* Flat cards: solid white, one hairline border. No blur or glow. */
   .glass {
-    background: rgba(255, 255, 255, 0.7);
-
-    backdrop-filter: blur(20px) saturate(180%);
-
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-
-    border: 0.5px solid #e2e8f0;
-
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.6) inset,
-      0 12px 40px -24px rgba(7, 59, 34, 0.12);
+    background: #ffffff;
+    border: 1px solid rgba(22, 32, 27, 0.09);
   }
 
   .glass-strong {
-    background: rgba(255, 255, 255, 0.82);
-
-    backdrop-filter: blur(28px) saturate(200%);
-
-    -webkit-backdrop-filter: blur(28px) saturate(200%);
-
-    border: 0.5px solid #e2e8f0;
-
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.6) inset,
-      0 30px 60px -30px rgba(7, 59, 34, 0.18);
+    background: #ffffff;
+    border: 1px solid rgba(22, 32, 27, 0.11);
   }
 
   /* ======================
@@ -269,19 +252,12 @@
   }
 
   .hover-glow-lime:hover {
-    box-shadow: 0 24px 60px -20px var(--brand-glow);
+    border-color: rgba(22, 32, 27, 0.22);
   }
 
+  /* The blurred green blobs are switched off site-wide (flat look). */
   .ambient-orb {
-    position: absolute;
-
-    border-radius: 50%;
-
-    filter: blur(100px);
-
-    pointer-events: none;
-
-    z-index: 0;
+    display: none;
   }
 
   /* ======================
@@ -331,4 +307,73 @@
       padding: 26px;
     }
   }
+}
+
+/* Links whose underline draws in on hover, and FAQ rows without the default marker. */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-draw:hover,
+.link-draw:focus-visible {
+  background-size: 100% 1.5px;
+}
+details.faq > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Type scale: Gambetta (serif) for headings and figures, Inter for reading text.
+   Five sizes only, so headline and text contrast stays strong and consistent. */
+@utility t-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3rem, 1.5rem + 4.6vw, 6.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+@utility t-h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 1.5rem + 2.9vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility t-h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 1.25rem + 0.6vw, 1.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+@utility t-lead {
+  font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
+  line-height: 1.6;
+  color: color-mix(in oklab, currentColor 70%, transparent);
+  text-wrap: pretty;
+}
+@utility t-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-deep);
+}
+
+/* ZAI typing dots on the homepage chat visual */
+.zai-dot {
+  animation: zai-dot 1.2s ease-in-out infinite;
+}
+@keyframes zai-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zai-dot { animation: none; }
 }

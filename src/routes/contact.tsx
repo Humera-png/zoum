@@ -38,9 +38,9 @@ function ContactPage() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-xs uppercase tracking-[0.3em] text-lime"
+            className="text-sm font-medium text-muted-foreground"
           >
-            / contact
+            Contact ZOUM
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -48,7 +48,7 @@ function ContactPage() {
             transition={{ duration: 0.8 }}
             className="mt-4 font-display text-5xl md:text-7xl tracking-tight leading-[0.95]"
           >
-            Let's architect <span className="italic font-serif text-lime">your</span> alpha.
+            Tell us what you need.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -56,7 +56,8 @@ function ContactPage() {
             transition={{ delay: 0.2 }}
             className="mt-5 text-lg text-muted-foreground max-w-xl"
           >
-            Tell us about your engagement. ZOUM responds within 24 hours, Monday through Friday.
+            Tell us about your project, your hiring need or the course you want. ZOUM responds
+            within 24 hours, Monday through Friday.
           </motion.p>
         </header>
 
@@ -78,9 +79,9 @@ function ContactPage() {
                     One Office, Full Focus
                   </div>
                   <p className="mt-1 text-sm leading-relaxed text-slate-900">
-                    ZOUM runs from its Jaipur headquarters, with a branch in Ahmedabad, combining strategy,
-                    technology, social media and talent delivery under one team. We work remotely with
-                    businesses worldwide and schedule calls in your working hours.
+                    ZOUM runs from its Jaipur headquarters, with a branch in Ahmedabad, combining
+                    strategy, technology, social media and talent delivery under one team. We work
+                    remotely with businesses worldwide and schedule calls in your working hours.
                   </p>
                 </div>
               </div>
@@ -102,7 +103,7 @@ function ContactPage() {
                   <div className="h-11 w-11 rounded-xl bg-lime grid place-items-center shrink-0 text-white">
                     <c.icon className="h-4 w-4" />
                   </div>
-                  <div>                   
+                  <div>
                     <div className="text-sm font-medium">{c.label}</div>
                     <div className="text-xs text-muted-foreground mt-0.5">{c.sub}</div>
                   </div>

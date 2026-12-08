@@ -17,7 +17,7 @@ function RelatedGuides({ courseId }: { courseId: string }) {
   if (related.length === 0) return null;
   return (
     <section className="mt-16 glass-strong rounded-3xl p-8">
-      <div className="text-xs uppercase tracking-[0.3em] text-lime">/ guides</div>
+      <div className="text-sm font-medium text-muted-foreground">guides</div>
       <h2 className="mt-3 font-display text-2xl">Related guides</h2>
       <ul className="mt-5 space-y-3">
         {related.map((p) => (
@@ -155,8 +155,8 @@ function CourseDetailPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/0 to-transparent" />
               </div>
               <div className="p-8 md:p-10">
-                <div className="text-xs uppercase tracking-[0.3em] text-lime mb-3">
-                  / {CATEGORY_META[course.category].label}
+                <div className="text-sm font-medium text-muted-foreground mb-3">
+                  {CATEGORY_META[course.category].label}
                 </div>
                 <h1 className="font-display text-xl md:text-2xl tracking-tight">{course.title}</h1>
                 <p className="mt-2 text-sm text-muted-foreground">

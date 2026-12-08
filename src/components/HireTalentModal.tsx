@@ -110,9 +110,7 @@ export function HireTalentModal({ open, onClose }: { open: boolean; onClose: () 
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="text-xs uppercase tracking-[0.3em] text-lime mb-2">
-                / hire talent
-              </div>
+              <div className="text-sm font-medium text-muted-foreground mb-2">hire talent</div>
               <h3 className="font-display text-2xl md:text-3xl tracking-tight pr-8">
                 Tell us who you need to hire.
               </h3>

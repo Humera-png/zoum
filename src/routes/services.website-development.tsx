@@ -366,7 +366,7 @@ function WebsiteDevelopmentPage() {
                         className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/5 to-transparent" />
-                      <div className="absolute top-3 left-3 h-10 w-10 rounded-xl glass-strong grid place-items-center group-hover:bg-lime group-hover:text-white transition">
+                      <div className="absolute top-3 left-3 text-lime">
                         <m.icon className="h-5 w-5" />
                       </div>
                     </div>
@@ -379,7 +379,10 @@ function WebsiteDevelopmentPage() {
               </div>
               <p className="mt-6 text-sm text-muted-foreground">
                 Want social media handled too?{" "}
-                <Link to="/services/social-media-marketing" className="text-lime font-semibold hover:underline">
+                <Link
+                  to="/services/social-media-marketing"
+                  className="text-lime font-semibold hover:underline"
+                >
                   See our social media marketing services
                 </Link>
                 .
@@ -400,7 +403,7 @@ function WebsiteDevelopmentPage() {
                     className="group glass rounded-2xl p-5 hover-glow-lime transition block"
                   >
                     <div className="flex items-start justify-between">
-                      <div className="h-9 w-9 rounded-lg glass-strong grid place-items-center group-hover:bg-lime group-hover:text-white transition">
+                      <div className="text-lime">
                         <c.icon className="h-4 w-4" />
                       </div>
                       <span className="text-[10px] uppercase tracking-wider text-lime border border-lime/30 rounded-full px-2 py-0.5">
@@ -424,8 +427,9 @@ function WebsiteDevelopmentPage() {
             <Section id="pricing" title="Plans" kicker="/ pricing">
               <p className="text-muted-foreground max-w-2xl -mt-4 mb-8">
                 Starting prices, adjusted to your project. Social media management is quoted
-                separately on our social media marketing page. Hosting is included free for a year on the
-                Business plan; billed separately for Starter and Premium once your site is live.
+                separately on our social media marketing page. Hosting is included free for a year
+                on the Business plan; billed separately for Starter and Premium once your site is
+                live.
               </p>
               <div className="grid md:grid-cols-3 gap-5">
                 {plans.map((p) => (

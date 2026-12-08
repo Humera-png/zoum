@@ -89,14 +89,16 @@ function BlogPostPage() {
         >
           <ArrowLeft className="h-4 w-4" /> All articles
         </Link>
-        <div className="mt-8 text-xs uppercase tracking-[0.3em] text-lime">/ {post.category}</div>
+        <div className="mt-8 text-sm font-medium text-muted-foreground">{post.category}</div>
         <h1 className="mt-4 font-display text-4xl md:text-6xl tracking-tight leading-[1.05]">
           {post.title}
         </h1>
         <div className="mt-5 text-sm text-muted-foreground">
           ZOUM Consultancy · {formatDate(post.date)}
-          {post.updated && post.updated !== post.date && <> · Updated {formatDate(post.updated)}</>} ·{" "}
-          {post.readMinutes} min read
+          {post.updated && post.updated !== post.date && (
+            <> · Updated {formatDate(post.updated)}</>
+          )}{" "}
+          · {post.readMinutes} min read
         </div>
 
         <div className="mt-12 space-y-5 text-[17px] leading-relaxed text-foreground/85">

@@ -430,7 +430,7 @@ function AIPage() {
                     className="group glass rounded-2xl p-5 hover-glow-lime transition"
                   >
                     <div className="flex items-start justify-between">
-                      <div className="h-9 w-9 rounded-lg glass-strong grid place-items-center group-hover:bg-lime group-hover:text-white transition">
+                      <div className="text-lime">
                         <c.icon className="h-4 w-4" />
                       </div>
                       <span className="text-[10px] uppercase tracking-wider text-lime border border-lime/30 rounded-full px-2 py-0.5">

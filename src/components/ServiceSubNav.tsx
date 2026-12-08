@@ -1,48 +1,50 @@
 import { useEffect, useState } from "react";
 
-const sections = [
-  { id: "overview", label: "Overview" },
-  { id: "process", label: "Process" },
-  { id: "pricing", label: "Pricing" },
-];
+type Item = { id: string; label: string };
 
+// Lists the page's real sections (every <Section>, which carries data-kicker),
+// so the menu never points at a section the page doesn't have.
 export function ServiceSubNav() {
-  const [active, setActive] = useState("overview");
+  const [items, setItems] = useState<Item[]>([]);
+  const [active, setActive] = useState("");
+
   useEffect(() => {
+    const found = Array.from(document.querySelectorAll<HTMLElement>("main section[data-kicker]"))
+      .map((el) => ({ id: el.id, label: el.querySelector("h2")?.textContent?.trim() ?? "" }))
+      .filter((s) => s.id && s.label);
+    setItems(found);
+
     const onScroll = () => {
-      let cur = "overview";
-      for (const s of sections) {
+      let cur = found[0]?.id ?? "";
+      for (const s of found) {
         const el = document.getElementById(s.id);
         if (el && el.getBoundingClientRect().top < 200) cur = s.id;
       }
       setActive(cur);
     };
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <aside className="hidden lg:block sticky top-28 h-fit">
-      <div className="glass rounded-2xl p-3 w-48">
-        <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground px-3 pt-2 pb-3">
-          On this page
-        </div>
-        <nav className="flex flex-col">
-          {sections.map((s) => (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              className={`px-3 py-2 rounded-lg text-sm transition relative ${active === s.id ? "text-foreground bg-black/5 font-medium" : "text-muted-foreground hover:text-foreground"}`}
-            >
-              {active === s.id && (
-                <span className="absolute left-0 top-2 bottom-2 w-0.5 bg-lime rounded-full" />
-              )}
-              <span className="ml-2">{s.label}</span>
-            </a>
-          ))}
-        </nav>
-      </div>
+      <nav aria-label="On this page" className="w-48 border-l border-border">
+        <div className="text-xs font-medium text-muted-foreground pl-4 pb-3">On this page</div>
+        {items.map((s) => (
+          <a
+            key={s.id}
+            href={`#${s.id}`}
+            className={`-ml-px block border-l-2 pl-4 py-1.5 text-sm transition ${
+              active === s.id
+                ? "border-[var(--brand)] text-foreground font-medium"
+                : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {s.label}
+          </a>
+        ))}
+      </nav>
     </aside>
   );
 }

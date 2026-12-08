@@ -133,18 +133,15 @@ function ServiceOverviewCard({ s, i }: { s: (typeof services)[number]; i: number
     >
       <Link
         to={s.to}
-        className="relative flex flex-col h-full glass rounded-3xl p-7 overflow-hidden hover-glow-lime hover:-translate-y-1.5 transition-all duration-500"
+        className="relative flex flex-col h-full glass rounded-3xl p-7 overflow-hidden hover-glow-lime transition-all duration-500"
       >
-        <div className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-lime/0 group-hover:bg-lime/25 blur-3xl transition-all duration-700" />
         <div className="flex items-center justify-between relative">
-          <div className="h-11 w-11 rounded-2xl glass-strong grid place-items-center group-hover:bg-lime group-hover:text-white transition">
+          <div className="text-lime">
             <Icon className="h-5 w-5" />
           </div>
           <ArrowUpRight className="h-5 w-5 text-foreground/30 group-hover:text-foreground group-hover:rotate-45 transition" />
         </div>
-        <div className="mt-5 text-[10px] uppercase tracking-[0.25em] text-muted-foreground relative">
-          {s.name}
-        </div>
+        <div className="mt-5 text-xs font-medium text-muted-foreground relative">{s.name}</div>
         <h3 className="mt-2 font-display text-2xl tracking-tight leading-tight relative">
           {s.headline}
         </h3>
@@ -215,7 +212,7 @@ function BusinessPage() {
                   transition={{ delay: i * 0.08 }}
                   className="glass rounded-2xl p-6 hover-glow-lime transition"
                 >
-                  <div className="h-10 w-10 rounded-xl glass-strong grid place-items-center mb-4">
+                  <div className="text-lime mb-3">
                     <w.icon className="h-5 w-5 text-lime" />
                   </div>
                   <div className="font-display text-lg">{w.title}</div>
@@ -270,12 +267,12 @@ export function PageHeader({
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="font-display tracking-tight max-w-4xl"
       >
-        <span className="block font-sans text-xs uppercase tracking-[0.3em] text-lime leading-normal before:content-['/_']">
+        <span className="block font-sans text-sm font-medium text-muted-foreground leading-normal">
           {pill}
           <span className="sr-only">:</span>
         </span>
-        <span className="mt-4 block text-5xl md:text-7xl leading-[0.95]">
-          {title} <span className="italic font-serif text-lime">{italic}</span>
+        <span className="mt-4 block text-[2.6rem] sm:text-5xl md:text-7xl leading-[1.02]">
+          {title} <span className="text-lime">{italic}</span>
         </span>
       </motion.h1>
       <motion.p
@@ -302,8 +299,7 @@ export function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-32">
-      <div className="text-xs uppercase tracking-[0.3em] text-lime mb-3">{kicker}</div>
+    <section id={id} data-kicker={kicker} className="scroll-mt-32">
       <h2 className="font-display text-3xl md:text-5xl tracking-tight mb-10">{title}</h2>
       {children}
     </section>
@@ -345,14 +341,10 @@ export function ServiceSchema({
 
 export function CTA() {
   return (
-    <div className="glass-strong rounded-3xl p-10 md:p-14 text-center relative overflow-hidden">
-      <div
-        className="ambient-orb h-72 w-72 -top-20 left-1/2 -translate-x-1/2"
-        style={{ background: "rgba(31,203,107,0.45)" }}
-      />
-      <div className="relative">
+    <div className="rounded-3xl p-10 md:p-14 text-center text-white bg-[var(--brand-forest)]">
+      <div>
         <h3 className="font-display text-3xl md:text-5xl tracking-tight">Ready to get started?</h3>
-        <p className="mt-3 text-muted-foreground max-w-md mx-auto">
+        <p className="mt-3 text-white/75 max-w-md mx-auto">
           Begin with a free 30-minute strategy call. No pitch deck, no prep required. Just a direct
           conversation about your goals.
         </p>
@@ -365,12 +357,12 @@ export function CTA() {
           </MagneticButton>
           <Link
             to="/contact"
-            className="text-sm text-muted-foreground hover:text-foreground transition underline underline-offset-4"
+            className="text-sm text-white/75 hover:text-white transition underline underline-offset-4"
           >
             Or send an inquiry →
           </Link>
         </div>
-        <p className="mt-5 text-xs text-muted-foreground">
+        <p className="mt-5 text-xs text-white/60">
           We respond within 24 hours · contact@zoumconsultancy.com
         </p>
       </div>

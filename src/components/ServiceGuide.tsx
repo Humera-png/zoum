@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { MapPin } from "lucide-react";
 import { Section } from "@/routes/services.business";
 
@@ -29,19 +28,12 @@ export function FaqSection({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <div className="space-y-4">
-        {faqs.map((f, i) => (
-          <motion.div
-            key={f.q}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.05 }}
-            className="glass rounded-2xl p-6"
-          >
+      <div className="border-t border-border">
+        {faqs.map((f) => (
+          <div key={f.q} className="py-6 border-b border-border">
             <h3 className="font-display text-lg">{f.q}</h3>
-            <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.a}</p>
-          </motion.div>
+            <p className="mt-2 text-sm text-muted-foreground leading-relaxed max-w-3xl">{f.a}</p>
+          </div>
         ))}
       </div>
     </Section>
@@ -57,19 +49,12 @@ export function AudienceSection({
 }) {
   return (
     <Section id="who-its-for" title={title} kicker="/ who we help">
-      <div className="grid md:grid-cols-3 gap-5">
-        {audiences.map((a, i) => (
-          <motion.div
-            key={a.name}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.06 }}
-            className="glass rounded-2xl p-6"
-          >
+      <div className="grid md:grid-cols-3 gap-8">
+        {audiences.map((a) => (
+          <div key={a.name} className="border-t-2 border-foreground pt-5">
             <h3 className="font-display text-lg">{a.name}</h3>
             <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{a.desc}</p>
-          </motion.div>
+          </div>
         ))}
       </div>
     </Section>
@@ -87,24 +72,19 @@ export function StepsSection({
 }) {
   return (
     <Section id={id} title={title} kicker="/ step by step">
-      <ol className="space-y-4">
+      <ol className="border-t border-border">
         {steps.map((s, i) => (
-          <motion.li
-            key={s.name}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.05 }}
-            className="glass rounded-2xl p-6 flex gap-5"
-          >
-            <span className="font-display text-3xl text-lime leading-none shrink-0 w-8">
-              {i + 1}
+          <li key={s.name} className="py-6 border-b border-border flex gap-6">
+            <span className="font-display text-2xl text-muted-foreground leading-none shrink-0 w-8 tabular-nums">
+              {String(i + 1).padStart(2, "0")}
             </span>
             <div>
               <h3 className="font-display text-lg">{s.name}</h3>
-              <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{s.desc}</p>
+              <p className="text-sm text-muted-foreground mt-1 leading-relaxed max-w-2xl">
+                {s.desc}
+              </p>
             </div>
-          </motion.li>
+          </li>
         ))}
       </ol>
     </Section>
@@ -127,11 +107,12 @@ export function CitiesSection({
   return (
     <Section id="where-we-work" title="Where We Work" kicker="/ cities">
       <p className="text-muted-foreground max-w-2xl -mt-4 mb-8">{intro}</p>
-      <div className="grid sm:grid-cols-3 gap-5">
+      <div className="grid sm:grid-cols-3 gap-8">
         {places.map((p) => (
-          <div key={p.name} className="glass rounded-2xl p-6">
-            <MapPin className="h-5 w-5 text-lime" />
-            <h3 className="font-display text-lg mt-3">{p.name}</h3>
+          <div key={p.name} className="border-t-2 border-foreground pt-5">
+            <h3 className="font-display text-lg inline-flex items-center gap-2">
+              <MapPin className="h-4 w-4 text-lime" /> {p.name}
+            </h3>
             <p className="text-sm text-muted-foreground mt-1">{p.desc}</p>
           </div>
         ))}
