@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { MapPin, Mail, Phone } from "lucide-react";
+import { MapPin, Mail, Phone, Download } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { PageBackdrop } from "@/components/PageBackdrop";
 
@@ -59,6 +59,14 @@ function ContactPage() {
             Tell us about your project, your hiring need or the course you want. ZOUM responds
             within 24 hours, Monday through Friday.
           </motion.p>
+          <a
+            href="/zoum-portfolio.pdf"
+            download="ZOUM Consultancy Portfolio 2026.pdf"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-foreground/20 px-5 py-3 text-[15px] font-semibold transition duration-200 hover:-translate-y-0.5 hover:border-foreground/50 active:scale-[0.98]"
+          >
+            <Download className="h-4 w-4" aria-hidden />
+            Download our portfolio (PDF, 2.3 MB)
+          </a>
         </header>
 
         <div className="mt-10 md:mt-14 grid lg:grid-cols-2 gap-8 lg:gap-12">

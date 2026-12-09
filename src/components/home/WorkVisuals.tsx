@@ -496,3 +496,50 @@ export function StepLiveVisual() {
     </div>
   );
 }
+
+/* L&D: a corporate training plan for a client's team */
+export function TrainingVisual() {
+  const modules = [
+    ["Spoken English and communication", "done"],
+    ["Soft skills for customer-facing staff", "done"],
+    ["Leadership readiness for team leads", "now"],
+    ["Digital and AI skills at work", "next"],
+  ] as const;
+  return (
+    <div className={`${stage} bg-[#E6F2EA]`}>
+      <div className="w-full max-w-[420px] rounded-[22px] bg-white p-5 text-[#16201B] shadow-[0_30px_60px_-30px_rgba(7,59,34,0.35)] ring-1 ring-black/5">
+        <div className="flex items-center justify-between">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--brand-deep)]">
+            Training plan
+          </div>
+          <span className="rounded-full bg-[#EEF1EC] px-2.5 py-1 text-[11px] font-semibold">
+            On-site or online
+          </span>
+        </div>
+        <div className="mt-1.5 text-[18px] font-semibold">Your team's programme</div>
+        <ol className="mt-4 space-y-3">
+          {modules.map(([t, st], k) => (
+            <li key={t} className="flex items-center gap-3 text-[13px]">
+              <span
+                className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[11px] font-bold ${
+                  st === "done"
+                    ? "bg-[var(--brand)] text-[var(--brand-forest)]"
+                    : st === "now"
+                      ? "bg-[var(--brand-forest)] text-white"
+                      : "border-2 border-dashed border-[#16201B]/25 text-[#16201B]/50"
+                }`}
+              >
+                {st === "done" ? "✓" : k + 1}
+              </span>
+              <span className={st === "next" ? "text-[#16201B]/55" : "font-medium"}>{t}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-4 flex items-center gap-2 border-t border-black/5 pt-4 text-[12px] text-[#16201B]/70">
+          <span className="h-2 w-2 rounded-full bg-[var(--brand)]" />
+          Live sessions with practice, then a review with your managers
+        </div>
+      </div>
+    </div>
+  );
+}

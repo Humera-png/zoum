@@ -8,18 +8,18 @@ import {
 } from "framer-motion";
 import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { JobSeekerForm } from "@/components/JobSeekerForm";
 import { HireTalentModal } from "@/components/HireTalentModal";
 import { courses } from "@/data/courses";
 import { HeroCollage } from "@/components/home/HeroCollage";
 import {
   ZaiVisual,
-  AppVisual,
   WebVisual,
   SocialVisual,
   BpoVisual,
   JobsVisual,
+  TrainingVisual,
   StepCallVisual,
   StepPlanVisual,
   StepBuildVisual,
@@ -100,7 +100,7 @@ function Btn({
 
 function Hero() {
   const reduce = useReducedMotion();
-  const lines = ["AI, software", "and BPO teams", "for your business."];
+  const lines = ["AI automation, websites", "and BPO for businesses.", "Jobs for freshers."];
   return (
     <section
       id="home"
@@ -116,7 +116,7 @@ function Hero() {
           >
             Since 2020 · 700+ placements · Jaipur, Ahmedabad and worldwide
           </motion.p>
-          <h1 className="mt-6 t-display lg:!text-[clamp(3.5rem,1rem+4.2vw,5.9rem)]">
+          <h1 className="mt-6 t-display !text-[clamp(2.3rem,1.2rem+4.4vw,3.4rem)] lg:!text-[clamp(3rem,0.4rem+3.7vw,4.9rem)]">
             {lines.map((l, i) => (
               <span key={l} className="block overflow-hidden pb-[0.08em]">
                 <motion.span
@@ -169,10 +169,28 @@ function Hero() {
 
 const services = [
   {
+    title: "Find a job, with placement assistance",
+    body: "For job seekers in Jaipur, Ahmedabad and online: we review your profile, prepare you for interviews and match you with openings.",
+    to: "/services/career" as const,
+    Visual: JobsVisual,
+  },
+  {
+    title: "L&D: training for your team",
+    body: "Spoken English, soft skills, leadership and digital and AI skills, run as live sessions on-site or online.",
+    to: "/services/talent-development" as const,
+    Visual: TrainingVisual,
+  },
+  {
     title: "Websites and SEO",
     body: "Fast websites built to rank on Google and Google Maps and to turn visits into enquiries.",
     to: "/services/website-development" as const,
     Visual: WebVisual,
+  },
+  {
+    title: "AI and IT: automation and software",
+    body: "WhatsApp and website chatbots, AI agents, n8n workflows, custom software and mobile apps.",
+    to: "/services/ai-automation" as const,
+    Visual: ZaiVisual,
   },
   {
     title: "Social media marketing",
@@ -185,24 +203,6 @@ const services = [
     body: "Telecalling, customer support and data work run by our team, with regular reports.",
     to: "/services/bpo-operations" as const,
     Visual: BpoVisual,
-  },
-  {
-    title: "AI chatbots, agents and automation",
-    body: "WhatsApp and website chatbots, AI agents and n8n workflows that do the repetitive work.",
-    to: "/services/ai-automation" as const,
-    Visual: ZaiVisual,
-  },
-  {
-    title: "Custom software and mobile apps",
-    body: "Dashboards, internal tools and Android and iOS apps, built around how your team works.",
-    to: "/services/software-development" as const,
-    Visual: AppVisual,
-  },
-  {
-    title: "Find a job, with placement assistance",
-    body: "For job seekers in Jaipur, Ahmedabad and online: we review your profile, prepare you for interviews and match you with openings.",
-    to: "/services/career" as const,
-    Visual: JobsVisual,
   },
 ];
 
@@ -274,6 +274,14 @@ function Services() {
             >
               Hiring staff? Tell us the role
             </button>
+            <a
+              href="/zoum-portfolio.pdf"
+              download="ZOUM Consultancy Portfolio 2026.pdf"
+              className="link-draw inline-flex items-center gap-1.5 text-[15px] font-semibold"
+            >
+              <Download className="h-4 w-4" aria-hidden />
+              Download our portfolio (PDF)
+            </a>
           </div>
         </div>
 
