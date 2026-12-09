@@ -100,7 +100,7 @@ function Btn({
 
 function Hero() {
   const reduce = useReducedMotion();
-  const lines = ["AI automation, websites", "and BPO for businesses.", "Jobs for freshers."];
+  const lines = ["Jobs for everyone.", "Websites, AI chatbots", "and BPO for businesses."];
   return (
     <section
       id="home"
@@ -120,7 +120,7 @@ function Hero() {
             {lines.map((l, i) => (
               <span key={l} className="block overflow-hidden pb-[0.08em]">
                 <motion.span
-                  className={`block ${i === 2 ? "italic text-[var(--brand-deep)]" : ""}`}
+                  className={`block ${i === 0 ? "italic text-[var(--brand-deep)]" : ""}`}
                   initial={reduce ? false : { y: "105%" }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.9, delay: 0.1 + i * 0.09, ease: EASE }}
@@ -136,8 +136,8 @@ function Hero() {
             transition={{ duration: 0.7, delay: 0.45, ease: EASE }}
             className="mt-7 max-w-[34rem] t-lead"
           >
-            We build AI chatbots, automations, software and websites, run your calls and chat
-            support, and train freshers for their first job, with placement assistance.
+            We help job seekers get hired, with training and placement assistance. For businesses,
+            we build websites and AI chatbots and run your calls and chat support.
           </motion.p>
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 10 }}
