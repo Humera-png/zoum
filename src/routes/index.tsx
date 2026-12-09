@@ -150,6 +150,17 @@ function Hero() {
               Find a course or job
             </Btn>
           </motion.div>
+          <motion.a
+            initial={reduce ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.65, ease: EASE }}
+            href="/zoum-portfolio.pdf"
+            download="ZOUM Consultancy Portfolio 2026.pdf"
+            className="link-draw mt-5 inline-flex w-fit items-center gap-1.5 text-[15px] font-semibold"
+          >
+            <Download className="h-4 w-4" aria-hidden />
+            Download our portfolio (PDF)
+          </motion.a>
         </div>
 
         <motion.div
