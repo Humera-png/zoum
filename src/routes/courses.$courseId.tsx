@@ -283,7 +283,7 @@ function CourseDetailPage() {
                           >
                             <div
                               className="text-[10px] uppercase tracking-[0.2em] font-bold"
-                              style={{ color: "#1fcb6b" }}
+                              style={{ color: "#F5C542" }}
                             >
                               {OFFER_NAME} offer · till {OFFER_ENDS_LABEL}
                             </div>

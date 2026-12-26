@@ -7,6 +7,8 @@ import { marketingGuides } from "./blog-marketing";
 import { expansions } from "./blog-expansions";
 import { itGuides } from "./blog-it";
 import { serviceGuides } from "./blog-services";
+import { blogRedirects } from "./blog-redirects";
+import { courses } from "./courses";
 
 export type Block =
   | { type: "p"; text: string }
@@ -344,13 +346,42 @@ function expand(post: Post): Post {
   return { ...post, body, faqs, readMinutes, updated: extra.updated };
 }
 
-export const posts: Post[] = [
+// Points links to retired posts at their new home, and drops links that
+// would now repeat or point back to the article itself.
+function fixLinks(post: Post, titles: Map<string, string>): Post {
+  const self = `/blog/${post.slug}`;
+  const body = post.body.flatMap((b): Block[] => {
+    if (b.type !== "links") return [b];
+    const seen = new Set<string>();
+    const links = b.links
+      .map((l) => {
+        const m = l.to.match(/^\/blog\/([^/?#]+)/);
+        const moved = m ? blogRedirects[m[1]] : undefined;
+        if (!moved) return l;
+        return { label: titles.get(moved) ?? l.label, to: moved };
+      })
+      .filter((l) => l.to !== self && !seen.has(l.to) && seen.add(l.to));
+    return links.length ? [{ ...b, links }] : [];
+  });
+  return { ...post, body };
+}
+
+const allPosts: Post[] = [
   ...basePosts,
   ...guides,
   ...ahmedabadGuides,
   ...marketingGuides,
   ...itGuides,
   ...serviceGuides,
-].map(
-  expand,
-);
+];
+
+// Link labels for redirected links: the title of the page they now open.
+const titles = new Map<string, string>([
+  ...allPosts.map((p) => [`/blog/${p.slug}`, p.title] as [string, string]),
+  ...courses.map((c) => [`/courses/${c.id}`, c.title] as [string, string]),
+]);
+
+export const posts: Post[] = allPosts
+  .filter((p) => !(p.slug in blogRedirects))
+  .map(expand)
+  .map((p) => fixLinks(p, titles));

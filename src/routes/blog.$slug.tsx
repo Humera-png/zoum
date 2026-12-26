@@ -1,13 +1,20 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { pageTitle, metaDescription } from "@/lib/seo";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PageBackdrop } from "@/components/PageBackdrop";
 import { CTA } from "./services.business";
 import { formatDate } from "./blog.index";
 import { posts, type Post } from "@/data/blog";
+import { blogRedirects } from "@/data/blog-redirects";
 import { FaqSection } from "@/components/ServiceGuide";
 
 export const Route = createFileRoute("/blog/$slug")({
+  // Retired posts open the post they were merged into (vercel.json does the
+  // same with a 301 for visitors arriving from outside).
+  beforeLoad: ({ params }) => {
+    const to = blogRedirects[params.slug];
+    if (to) throw redirect({ href: to, replace: true });
+  },
   head: ({ params }) => {
     const post = posts.find((p) => p.slug === params.slug);
     if (!post) {
@@ -94,7 +101,7 @@ function BlogPostPage() {
           {post.title}
         </h1>
         <div className="mt-5 text-sm text-muted-foreground">
-          ZOUM Consultancy · {formatDate(post.date)}
+          Written by ZOUM · {formatDate(post.date)}
           {post.updated && post.updated !== post.date && (
             <> · Updated {formatDate(post.updated)}</>
           )}{" "}

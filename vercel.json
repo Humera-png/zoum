@@ -13,6 +13,126 @@
       ],
       "destination": "https://zoumconsultancy.com/$1",
       "permanent": true
+    },
+    {
+      "source": "/blog/placement-consultancy-in-ahmedabad",
+      "destination": "/blog/how-placement-assistance-works",
+      "permanent": true
+    },
+    {
+      "source": "/blog/placement-consultancy-in-jaipur",
+      "destination": "/blog/how-placement-assistance-works",
+      "permanent": true
+    },
+    {
+      "source": "/blog/website-development-company-in-ahmedabad",
+      "destination": "/blog/how-to-choose-a-website-development-company",
+      "permanent": true
+    },
+    {
+      "source": "/blog/website-development-cost-in-jaipur",
+      "destination": "/blog/how-to-choose-a-website-development-company",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-automation-for-businesses-in-ahmedabad",
+      "destination": "/blog/what-to-automate-first-with-ai",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-automation-for-small-businesses",
+      "destination": "/blog/what-to-automate-first-with-ai",
+      "permanent": true
+    },
+    {
+      "source": "/blog/spoken-english-classes-in-ahmedabad",
+      "destination": "/blog/how-to-improve-spoken-english-for-jobs",
+      "permanent": true
+    },
+    {
+      "source": "/blog/job-ready-courses-for-students-in-ahmedabad",
+      "destination": "/blog/best-courses-after-12th-for-it-jobs",
+      "permanent": true
+    },
+    {
+      "source": "/blog/seo-for-small-businesses",
+      "destination": "/blog/why-website-not-showing-on-google",
+      "permanent": true
+    },
+    {
+      "source": "/blog/on-page-seo-checklist",
+      "destination": "/blog/why-website-not-showing-on-google",
+      "permanent": true
+    },
+    {
+      "source": "/blog/instagram-marketing-for-local-businesses",
+      "destination": "/blog/social-media-marketing-for-small-business",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-does-a-social-media-marketing-agency-do",
+      "destination": "/blog/social-media-marketing-for-small-business",
+      "permanent": true
+    },
+    {
+      "source": "/blog/social-media-marketing-consultant-vs-agency",
+      "destination": "/blog/social-media-marketing-for-small-business",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-choose-a-bpo-partner",
+      "destination": "/blog/bpo-outsourcing-for-small-business",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-agents-vs-chatbots",
+      "destination": "/blog/ai-chatbot-for-business",
+      "permanent": true
+    },
+    {
+      "source": "/blog/machine-learning-for-beginners",
+      "destination": "/courses/ai-ml-foundations",
+      "permanent": true
+    },
+    {
+      "source": "/blog/learn-python-from-scratch",
+      "destination": "/courses/python-programming",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-become-a-full-stack-developer",
+      "destination": "/courses/full-stack-web-development",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-become-a-data-analyst",
+      "destination": "/courses/data-analytics",
+      "permanent": true
+    },
+    {
+      "source": "/blog/first-time-manager-tips",
+      "destination": "/courses/leadership-readiness",
+      "permanent": true
+    },
+    {
+      "source": "/blog/personality-development-tips-for-interviews",
+      "destination": "/courses/personality-development",
+      "permanent": true
+    },
+    {
+      "source": "/blog/soft-skills-and-digital-skills-for-freshers",
+      "destination": "/courses/workplace-soft-skills",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-become-a-business-consultant",
+      "destination": "/courses/business-consultancy-masterclass",
+      "permanent": true
+    },
+    {
+      "source": "/blog/n8n-automation-for-beginners",
+      "destination": "/courses/ai-automation-n8n-masterclass",
+      "permanent": true
     }
   ],
   "rewrites": [

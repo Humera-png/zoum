@@ -253,6 +253,7 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { ZaiChat } from "@/components/ZaiChat";
 import { OfferBanner } from "@/components/OfferBanner";
+import { NewYearDecor } from "@/components/NewYearDecor";
 import { IntroScreen } from "@/components/IntroScreen";
 import { GradientCursor } from "@/components/GradientCursor";
 import { CLERK_PUBLISHABLE_KEY } from "@/lib/clerk";
@@ -282,6 +283,7 @@ function RootComponent() {
       <WhatsAppButton />
       <ZaiChat />
       <OfferBanner />
+      <NewYearDecor />
     </QueryClientProvider>
   );
 
