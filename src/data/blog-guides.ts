@@ -347,12 +347,12 @@ export const guides: Post[] = [
   },
   {
     slug: "bpo-outsourcing-for-small-business",
-    seoTitle: "BPO for Small Business: What to Outsource and How",
-    title: "BPO Outsourcing for Small Businesses: What to Outsource and How",
+    seoTitle: "How to Hire a BPO Provider for Your Small Business",
+    title: "How to Hire a BPO Provider for Your Small Business: What to Outsource and How",
     description:
-      "Small business BPO explained: which tasks to outsource first, what it costs, the risks, and how to hire a BPO provider you can trust.",
+      "How to hire a BPO provider as a small business: which tasks to outsource first, what it costs, the risks, and a step-by-step hiring checklist.",
     date: D,
-    updated: "2026-12-05",
+    updated: "2026-12-28",
     category: "Business",
     readMinutes: 7,
     body: [
